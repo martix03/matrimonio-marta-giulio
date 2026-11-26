@@ -72,32 +72,71 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
   const [newFamilyName, setNewFamilyName] = useState('');
   const [newGuests, setNewGuests] = useState<{ firstName: string, lastName: string, gender: 'M' | 'F', isChild: boolean }[]>([{ firstName: '', lastName: '', gender: 'M', isChild: false }]);
 
-  const [editingGuestId, setEditingGuestId] = useState<string | null>(null);
-  const [editData, setEditData] = useState<any>({});
+  const [showEditGuestModal, setShowEditGuestModal] = useState(false);
+  const [editingGuest, setEditingGuest] = useState<{
+    id: string;
+    firstName: string;
+    lastName: string;
+    gender: 'M' | 'F';
+    isChild: boolean;
+    clusterId: string;
+    isAttending: boolean | null;
+    dietaryTags: string[];
+    dietaryNotes: string;
+    songRequest: string;
+  } | null>(null);
+  const [isSavingGuest, setIsSavingGuest] = useState(false);
 
-  const startEditing = (guest: any) => {
-    setEditingGuestId(guest.id);
-    setEditData({
-      first_name: guest.first_name,
-      last_name: guest.last_name,
+  const openEditGuestModal = (guest: any) => {
+    setEditingGuest({
+      id: guest.id,
+      firstName: guest.first_name || '',
+      lastName: guest.last_name || '',
       gender: guest.gender || 'M',
-      is_child: Boolean(guest.is_child),
-      cluster_id: guest.cluster_id,
-      is_attending: guest.is_attending,
-      dietary_tags: Array.isArray(guest.dietary_tags) ? [...guest.dietary_tags] : [],
-      dietary_notes: guest.dietary_notes || '',
-      song_request: guest.song_request || ''
+      isChild: Boolean(guest.is_child),
+      clusterId: guest.cluster_id || '',
+      isAttending: guest.is_attending,
+      dietaryTags: Array.isArray(guest.dietary_tags) ? [...guest.dietary_tags] : [],
+      dietaryNotes: guest.dietary_notes || '',
+      songRequest: guest.song_request || ''
     });
+    setShowEditGuestModal(true);
   };
 
-  const handleSaveEdit = async () => {
-    if (!editingGuestId) return;
-    const success = await weddingApi.updateGuest(editingGuestId, editData);
-    if (success) {
-      setEditingGuestId(null);
-      fetchData();
-    } else {
-      alert('Errore durante l\'aggiornamento');
+  const handleSaveGuestModal = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingGuest || !editingGuest.id) return;
+    if (!editingGuest.firstName.trim() || !editingGuest.lastName.trim()) {
+      alert('Nome e Cognome sono obbligatori');
+      return;
+    }
+
+    setIsSavingGuest(true);
+    try {
+      const success = await weddingApi.updateGuest(editingGuest.id, {
+        first_name: editingGuest.firstName.trim(),
+        last_name: editingGuest.lastName.trim(),
+        gender: editingGuest.gender,
+        is_child: editingGuest.isChild,
+        cluster_id: editingGuest.clusterId || null,
+        is_attending: editingGuest.isAttending,
+        dietary_tags: editingGuest.dietaryTags,
+        dietary_notes: editingGuest.dietaryNotes.trim(),
+        song_request: editingGuest.songRequest.trim()
+      });
+
+      if (success) {
+        setShowEditGuestModal(false);
+        setEditingGuest(null);
+        fetchData();
+      } else {
+        alert("Errore durante l'aggiornamento dell'ospite");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Errore imprevisto durante il salvataggio");
+    } finally {
+      setIsSavingGuest(false);
     }
   };
 
@@ -804,199 +843,111 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                       <th className="p-4 font-semibold text-center">Stato</th>
                       <th className="p-4 font-semibold">Intolleranze</th>
                       <th className="p-4 font-semibold">Canzoni</th>
-                      <th className="p-4 font-semibold text-center">Azioni</th>
+                      <th className="p-4 font-semibold text-center sticky right-0 bg-cream/95 backdrop-blur-xs border-l border-blush/20 z-10 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">
+                        Azioni
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-blush/20">
                     {sortedGuests.map(g => (
                       <tr key={g.id} className="hover:bg-cream/30 transition-colors">
-                        {editingGuestId === g.id ? (
-                          <>
-                            <td className="p-2">
-                              <input type="text" value={editData.first_name} onChange={e => setEditData({ ...editData, first_name: e.target.value })} className="w-full px-2 py-1 rounded body border border-blush/40 bg-white" />
-                            </td>
-                            <td className="p-2">
-                              <input type="text" value={editData.last_name} onChange={e => setEditData({ ...editData, last_name: e.target.value })} className="w-full px-2 py-1 rounded body border border-blush/40 bg-white" />
-                            </td>
-                            <td className="p-2 text-center">
-                              <select value={editData.gender || 'M'} onChange={e => setEditData({ ...editData, gender: e.target.value as 'M' | 'F' })} className="px-2 py-1 rounded body border border-blush/40 bg-white">
-                                <option value="M">M</option>
-                                <option value="F">F</option>
-                              </select>
-                            </td>
-                            <td className="p-2 text-center">
-                              <select value={editData.is_child ? 'child' : 'adult'} onChange={e => setEditData({ ...editData, is_child: e.target.value === 'child' })} className="px-2 py-1 rounded body border border-blush/40 bg-white">
-                                <option value="adult">Adulto</option>
-                                <option value="child">Bambino</option>
-                              </select>
-                            </td>
-                            <td className="p-2">
-                              <div className="flex items-center gap-1">
-                                <select
-                                  value={editData.cluster_id || g.cluster_id}
-                                  onChange={e => setEditData({ ...editData, cluster_id: e.target.value })}
-                                  className="px-2 py-1 rounded body border border-blush/40 bg-white text-xs max-w-[130px]"
-                                >
-                                  {existingClusters.map(c => (
-                                    <option key={c.id} value={c.id}>{c.name}</option>
-                                  ))}
-                                </select>
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    const targetClusterId = editData.cluster_id || g.cluster_id;
-                                    const currentName = existingClusters.find(c => c.id === targetClusterId)?.name || (g.clusters?.family_name || (Array.isArray(g.clusters) && g.clusters[0]?.family_name)) || '';
-                                    handleOpenEditFamily(targetClusterId, currentName);
-                                  }}
-                                  title="Rinomina questa famiglia"
-                                  className="p-1 text-burgundy hover:bg-blush-soft rounded transition-colors shrink-0"
-                                >
-                                  <Edit2 className="w-3.5 h-3.5" />
-                                </button>
-                              </div>
-                            </td>
-                            <td className="p-2">
-                              <select value={editData.is_attending === null ? 'null' : editData.is_attending.toString()} onChange={e => setEditData({ ...editData, is_attending: e.target.value === 'null' ? null : e.target.value === 'true' })} className="w-full px-2 py-1 rounded body border border-blush/40 bg-white">
-                                <option value="null">In Attesa</option>
-                                <option value="true">Confermato</option>
-                                <option value="false">Declinato</option>
-                              </select>
-                            </td>
-                            <td className="p-2">
-                              <div className="flex flex-col gap-1.5 min-w-[200px]">
-                                <div className="flex flex-wrap gap-1">
-                                  {ALL_DIETARY_OPTIONS.map(opt => {
-                                    const isSelected = (editData.dietary_tags || []).includes(opt.id);
-                                    return (
-                                      <button
-                                        key={opt.id}
-                                        type="button"
-                                        onClick={() => {
-                                          const current = editData.dietary_tags || [];
-                                          const next = isSelected
-                                            ? current.filter((t: string) => t !== opt.id)
-                                            : [...current.filter((t: string) => t !== 'none'), opt.id];
-                                          setEditData({ ...editData, dietary_tags: next });
-                                        }}
-                                        className={`px-1.5 py-0.5 rounded text-[9px] font-semibold transition-colors border ${
-                                          isSelected
-                                            ? 'bg-amber-100 text-amber-900 border-amber-300'
-                                            : 'bg-white text-gray-500 border-gray-200 hover:border-amber-200'
-                                        }`}
-                                      >
-                                        {opt.label}
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                                <input
-                                  type="text"
-                                  value={editData.dietary_notes}
-                                  onChange={e => setEditData({ ...editData, dietary_notes: e.target.value })}
-                                  className="w-full px-2 py-1 rounded body border border-blush/40 bg-white text-xs"
-                                  placeholder="Note intolleranze..."
-                                />
-                              </div>
-                            </td>
-                            <td className="p-2">
-                              <input type="text" value={editData.song_request} onChange={e => setEditData({ ...editData, song_request: e.target.value })} className="w-full px-2 py-1 rounded body border border-blush/40 bg-white" placeholder="Nessuna" />
-                            </td>
-                            <td className="p-2 text-center">
-                              <button onClick={handleSaveEdit} className="p-1.5 text-burgundy hover:bg-blush-soft rounded-full transition-colors mx-1">
-                                <Check className="w-4 h-4" />
-                              </button>
-                              <button onClick={() => setEditingGuestId(null)} className="p-1.5 text-rose-600 hover:bg-rose-50 rounded-full transition-colors mx-1">
-                                <X className="w-4 h-4" />
-                              </button>
-                            </td>
-                          </>
-                        ) : (
-                          <>
-                            <td className="p-4 font-medium">{g.first_name}</td>
-                            <td className="p-4 font-medium">{g.last_name}</td>
-                            <td className="p-4 text-center">
-                              <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${g.gender === 'F' ? 'bg-pink-50 text-pink-700 border-pink-200' : 'bg-blue-50 text-blue-700 border-blue-200'
-                                }`}>
-                                {g.gender === 'F' ? 'Femmina (F)' : 'Maschio (M)'}
-                              </span>
-                            </td>
-                            <td className="p-4 text-center">
-                              <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${g.is_child ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-gray-100 text-gray-700 border-gray-200'
-                                }`}>
-                                {g.is_child ? 'Bambino' : 'Adulto'}
-                              </span>
-                            </td>
-                            <td className="p-4">
-                              <div className="flex items-center gap-1.5 group">
-                                <span className="opacity-80 font-medium">
-                                  {g.clusters?.family_name || (Array.isArray(g.clusters) && g.clusters[0]?.family_name) || 'Senza Famiglia'}
-                                </span>
-                                {g.cluster_id && (
-                                  <button
-                                    onClick={() => handleOpenEditFamily(
-                                      g.cluster_id,
-                                      g.clusters?.family_name || (Array.isArray(g.clusters) && g.clusters[0]?.family_name) || ''
-                                    )}
-                                    title="Modifica nome famiglia"
-                                    className="opacity-0 group-hover:opacity-100 p-1 text-burgundy/60 hover:text-burgundy hover:bg-cream rounded transition-all"
-                                  >
-                                    <Edit2 className="w-3.5 h-3.5" />
-                                  </button>
+                        <td className="p-4 font-medium">{g.first_name}</td>
+                        <td className="p-4 font-medium">{g.last_name}</td>
+                        <td className="p-4 text-center">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${g.gender === 'F' ? 'bg-pink-50 text-pink-700 border-pink-200' : 'bg-blue-50 text-blue-700 border-blue-200'
+                            }`}>
+                            {g.gender === 'F' ? 'Femmina (F)' : 'Maschio (M)'}
+                          </span>
+                        </td>
+                        <td className="p-4 text-center">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${g.is_child ? 'bg-purple-50 text-purple-700 border-purple-200' : 'bg-gray-100 text-gray-700 border-gray-200'
+                            }`}>
+                            {g.is_child ? 'Bambino' : 'Adulto'}
+                          </span>
+                        </td>
+                        <td className="p-4">
+                          <div className="flex items-center gap-1.5 group">
+                            <span className="opacity-80 font-medium">
+                              {g.clusters?.family_name || (Array.isArray(g.clusters) && g.clusters[0]?.family_name) || 'Senza Famiglia'}
+                            </span>
+                            {g.cluster_id && (
+                              <button
+                                type="button"
+                                onClick={() => handleOpenEditFamily(
+                                  g.cluster_id,
+                                  g.clusters?.family_name || (Array.isArray(g.clusters) && g.clusters[0]?.family_name) || ''
                                 )}
-                              </div>
-                            </td>
-                            <td className="p-4 text-center">
-                              {g.is_attending === true && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-widest border border-emerald-200">Confermato</span>}
-                              {g.is_attending === false && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 uppercase tracking-widest">Declinato</span>}
-                              {g.is_attending === null && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 uppercase tracking-widest">In Attesa</span>}
-                            </td>
-                            <td className="p-4">
-                              {((g.dietary_tags && g.dietary_tags.filter((t: string) => t && t !== 'none').length > 0) || (g.dietary_notes && g.dietary_notes.trim())) ? (
-                                <div className="flex flex-col gap-1.5 max-w-[220px]">
-                                  {g.dietary_tags && g.dietary_tags.filter((t: string) => t && t !== 'none').length > 0 && (
-                                    <div className="flex flex-wrap gap-1">
-                                      {g.dietary_tags.filter((t: string) => t && t !== 'none').map((tag: string) => (
-                                        <span
-                                          key={tag}
-                                          className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200"
-                                        >
-                                          {DIETARY_LABELS[tag] || tag}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
-                                  {g.dietary_notes && g.dietary_notes.trim() && (
-                                    <div
-                                      className="flex items-center gap-1.5 text-xs text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200"
-                                      title={g.dietary_notes}
+                                title="Modifica nome famiglia"
+                                className="opacity-0 group-hover:opacity-100 p-1 text-burgundy/60 hover:text-burgundy hover:bg-cream rounded transition-all"
+                              >
+                                <Edit2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                        <td className="p-4 text-center">
+                          {g.is_attending === true && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-widest border border-emerald-200">Confermato</span>}
+                          {g.is_attending === false && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 uppercase tracking-widest">Declinato</span>}
+                          {g.is_attending === null && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 uppercase tracking-widest">In Attesa</span>}
+                        </td>
+                        <td className="p-4">
+                          {((g.dietary_tags && g.dietary_tags.filter((t: string) => t && t !== 'none').length > 0) || (g.dietary_notes && g.dietary_notes.trim())) ? (
+                            <div className="flex flex-col gap-1.5 max-w-[220px]">
+                              {g.dietary_tags && g.dietary_tags.filter((t: string) => t && t !== 'none').length > 0 && (
+                                <div className="flex flex-wrap gap-1">
+                                  {g.dietary_tags.filter((t: string) => t && t !== 'none').map((tag: string) => (
+                                    <span
+                                      key={tag}
+                                      className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200"
                                     >
-                                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
-                                      <span className="truncate">{g.dietary_notes}</span>
-                                    </div>
-                                  )}
-                                </div>
-                              ) : (
-                                <span className="text-xs text-burgundy/30">-</span>
-                              )}
-                            </td>
-                            <td className="p-4">
-                              {g.song_request && (
-                                <div className="flex items-center gap-1.5 body text-blue-600 bg-blue-50 px-2 py-1 rounded-md border border-blue-100 inline-flex">
-                                  <Music className="w-3.5 h-3.5" />
-                                  <span className="truncate max-w-[150px]" title={g.song_request}>{g.song_request}</span>
+                                      {DIETARY_LABELS[tag] || tag}
+                                    </span>
+                                  ))}
                                 </div>
                               )}
-                            </td>
-                            <td className="p-4 text-center whitespace-nowrap">
-                              <button onClick={() => startEditing(g)} className="p-1.5 text-burgundy opacity-60 hover:opacity-100 hover:bg-cream rounded-full transition-all mx-0.5">
-                                <Edit2 className="w-4 h-4" />
-                              </button>
-                              <button onClick={() => handleDeleteGuest(g.id)} className="p-1.5 text-rose-600 opacity-60 hover:opacity-100 hover:bg-rose-50 rounded-full transition-all mx-0.5">
-                                <Trash2 className="w-4 h-4" />
-                              </button>
-                            </td>
-                          </>
-                        )}
+                              {g.dietary_notes && g.dietary_notes.trim() && (
+                                <div
+                                  className="flex items-center gap-1.5 text-xs text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200"
+                                  title={g.dietary_notes}
+                                >
+                                  <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                  <span className="truncate">{g.dietary_notes}</span>
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <span className="text-xs text-burgundy/30">-</span>
+                          )}
+                        </td>
+                        <td className="p-4">
+                          {g.song_request && (
+                            <div className="flex items-center gap-1.5 body text-blue-600 bg-blue-50 px-2 py-1 rounded-md border border-blue-100 inline-flex">
+                              <Music className="w-3.5 h-3.5" />
+                              <span className="truncate max-w-[150px]" title={g.song_request}>{g.song_request}</span>
+                            </div>
+                          )}
+                        </td>
+                        <td className="p-4 text-center whitespace-nowrap sticky right-0 bg-paper/95 backdrop-blur-xs border-l border-blush/20 z-10 shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.05)]">
+                          <div className="flex items-center justify-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => openEditGuestModal(g)}
+                              title="Modifica questo ospite"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-burgundy/5 hover:bg-burgundy text-burgundy hover:text-paper font-semibold text-xs border border-blush/30 transition-all shadow-xs cursor-pointer"
+                            >
+                              <Edit2 className="w-3.5 h-3.5" />
+                              <span>Modifica</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteGuest(g.id)}
+                              title="Elimina ospite"
+                              className="p-1.5 text-rose-600 opacity-60 hover:opacity-100 hover:bg-rose-50 rounded-xl transition-all cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
                       </tr>
                     ))}
                     {sortedGuests.length === 0 && (
@@ -1008,6 +959,252 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                 </table>
               </div>
             </div>
+
+            {/* Modal Modifica Ospite */}
+            {showEditGuestModal && editingGuest && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+                <div className="bg-paper w-full max-w-lg rounded-3xl border border-blush/40 shadow-2xl p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+                  <div className="flex items-center justify-between pb-3 border-b border-blush/20">
+                    <h3 className="text-2xl font-semibold text-burgundy flex items-center gap-2">
+                      <Edit2 className="w-5 h-5 text-blush" /> Modifica Ospite
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowEditGuestModal(false);
+                        setEditingGuest(null);
+                      }}
+                      className="p-1 rounded-full text-burgundy/60 hover:text-burgundy hover:bg-cream transition-colors"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  <form onSubmit={handleSaveGuestModal} className="space-y-4">
+                    {/* Nome e Cognome */}
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="block body font-semibold uppercase tracking-wider opacity-70 mb-1">Nome</label>
+                        <input
+                          type="text"
+                          required
+                          value={editingGuest.firstName}
+                          onChange={e => setEditingGuest({ ...editingGuest, firstName: e.target.value })}
+                          className="w-full px-4 py-2 rounded-xl border border-blush/40 bg-cream/30 focus:outline-none focus:border-burgundy text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block body font-semibold uppercase tracking-wider opacity-70 mb-1">Cognome</label>
+                        <input
+                          type="text"
+                          required
+                          value={editingGuest.lastName}
+                          onChange={e => setEditingGuest({ ...editingGuest, lastName: e.target.value })}
+                          className="w-full px-4 py-2 rounded-xl border border-blush/40 bg-cream/30 focus:outline-none focus:border-burgundy text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Sesso / Genere */}
+                    <div>
+                      <label className="block body font-semibold uppercase tracking-wider opacity-70 mb-2">
+                        Sesso
+                      </label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setEditingGuest({ ...editingGuest, gender: 'M' })}
+                          className={`flex items-center justify-center gap-2 py-2 px-4 rounded-xl body font-bold border transition-all ${
+                            editingGuest.gender === 'M'
+                              ? 'bg-blue-50 border-blue-400 text-blue-800 shadow-sm'
+                              : 'bg-cream/40 border-blush/30 text-burgundy/70 hover:border-blush'
+                          }`}
+                        >
+                          <span className="w-2.5 h-2.5 rounded-full bg-blue-500 inline-block" />
+                          Maschio (M)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingGuest({ ...editingGuest, gender: 'F' })}
+                          className={`flex items-center justify-center gap-2 py-2 px-4 rounded-xl body font-bold border transition-all ${
+                            editingGuest.gender === 'F'
+                              ? 'bg-pink-50 border-pink-400 text-pink-800 shadow-sm'
+                              : 'bg-cream/40 border-blush/30 text-burgundy/70 hover:border-blush'
+                          }`}
+                        >
+                          <span className="w-2.5 h-2.5 rounded-full bg-pink-500 inline-block" />
+                          Femmina (F)
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Tipo: Adulto o Bambino */}
+                    <div>
+                      <label className="block body font-semibold uppercase tracking-wider opacity-70 mb-2">
+                        Tipo Ospite
+                      </label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setEditingGuest({ ...editingGuest, isChild: false })}
+                          className={`flex items-center justify-center gap-2 py-2 px-4 rounded-xl body font-bold border transition-all ${
+                            !editingGuest.isChild
+                              ? 'bg-cream border-burgundy text-burgundy shadow-sm'
+                              : 'bg-cream/40 border-blush/30 text-burgundy/70 hover:border-blush'
+                          }`}
+                        >
+                          Adulto
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingGuest({ ...editingGuest, isChild: true })}
+                          className={`flex items-center justify-center gap-2 py-2 px-4 rounded-xl body font-bold border transition-all ${
+                            editingGuest.isChild
+                              ? 'bg-purple-50 border-purple-400 text-purple-800 shadow-sm'
+                              : 'bg-cream/40 border-blush/30 text-burgundy/70 hover:border-blush'
+                          }`}
+                        >
+                          Bambino
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Famiglia di appartenenza */}
+                    <div>
+                      <label className="block body font-semibold uppercase tracking-wider opacity-70 mb-1">
+                        Famiglia di Appartenenza
+                      </label>
+                      <select
+                        value={editingGuest.clusterId}
+                        onChange={e => setEditingGuest({ ...editingGuest, clusterId: e.target.value })}
+                        className="w-full px-4 py-2 rounded-xl border border-blush/40 bg-cream/30 focus:outline-none focus:border-burgundy text-sm"
+                      >
+                        <option value="">Nessuna famiglia</option>
+                        {existingClusters.map(c => (
+                          <option key={c.id} value={c.id}>{c.name}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Stato Presenza */}
+                    <div>
+                      <label className="block body font-semibold uppercase tracking-wider opacity-70 mb-2">
+                        Stato Partecipazione
+                      </label>
+                      <div className="grid grid-cols-3 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingGuest({ ...editingGuest, isAttending: true })}
+                          className={`py-2 px-2 rounded-xl body font-bold text-xs border text-center transition-all ${
+                            editingGuest.isAttending === true
+                              ? 'bg-emerald-100 border-emerald-400 text-emerald-800 shadow-sm'
+                              : 'bg-cream/40 border-blush/30 text-burgundy/70 hover:border-blush'
+                          }`}
+                        >
+                          Confermato
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingGuest({ ...editingGuest, isAttending: null })}
+                          className={`py-2 px-2 rounded-xl body font-bold text-xs border text-center transition-all ${
+                            editingGuest.isAttending === null
+                              ? 'bg-amber-100 border-amber-400 text-amber-800 shadow-sm'
+                              : 'bg-cream/40 border-blush/30 text-burgundy/70 hover:border-blush'
+                          }`}
+                        >
+                          In Attesa
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingGuest({ ...editingGuest, isAttending: false })}
+                          className={`py-2 px-2 rounded-xl body font-bold text-xs border text-center transition-all ${
+                            editingGuest.isAttending === false
+                              ? 'bg-rose-100 border-rose-400 text-rose-800 shadow-sm'
+                              : 'bg-cream/40 border-blush/30 text-burgundy/70 hover:border-blush'
+                          }`}
+                        >
+                          Declinato
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Intolleranze alimentari */}
+                    <div className="space-y-2 pt-2 border-t border-blush/20">
+                      <label className="block body font-semibold uppercase tracking-wider opacity-70">
+                        Intolleranze e Preferenze Alimentari
+                      </label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {ALL_DIETARY_OPTIONS.map(opt => {
+                          const isSelected = (editingGuest.dietaryTags || []).includes(opt.id);
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => {
+                                const current = editingGuest.dietaryTags || [];
+                                const next = isSelected
+                                  ? current.filter(t => t !== opt.id)
+                                  : [...current.filter(t => t !== 'none'), opt.id];
+                                setEditingGuest({ ...editingGuest, dietaryTags: next });
+                              }}
+                              className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${
+                                isSelected
+                                  ? 'bg-amber-100 text-amber-900 border-amber-400 shadow-xs'
+                                  : 'bg-cream/40 text-burgundy/70 border-blush/30 hover:border-burgundy/40'
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <input
+                        type="text"
+                        placeholder="Note o allergie aggiuntive..."
+                        value={editingGuest.dietaryNotes}
+                        onChange={e => setEditingGuest({ ...editingGuest, dietaryNotes: e.target.value })}
+                        className="w-full px-4 py-2 rounded-xl border border-blush/40 bg-cream/30 focus:outline-none focus:border-burgundy text-sm mt-2"
+                      />
+                    </div>
+
+                    {/* Canzone Richiesta */}
+                    <div className="space-y-1">
+                      <label className="block body font-semibold uppercase tracking-wider opacity-70 mb-1">
+                        Canzone Richiesta
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Titolo / Artista..."
+                        value={editingGuest.songRequest}
+                        onChange={e => setEditingGuest({ ...editingGuest, songRequest: e.target.value })}
+                        className="w-full px-4 py-2 rounded-xl border border-blush/40 bg-cream/30 focus:outline-none focus:border-burgundy text-sm"
+                      />
+                    </div>
+
+                    {/* Pulsanti Azione */}
+                    <div className="flex justify-end gap-3 pt-4 border-t border-blush/20">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowEditGuestModal(false);
+                          setEditingGuest(null);
+                        }}
+                        className="px-5 py-2.5 rounded-xl border border-blush/40 text-burgundy body font-semibold hover:bg-cream transition-colors"
+                      >
+                        Annulla
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={isSavingGuest}
+                        className="px-6 py-2.5 rounded-xl bg-burgundy hover:bg-burgundy-light text-paper body font-semibold tracking-wider uppercase shadow-md transition-all disabled:opacity-50"
+                      >
+                        {isSavingGuest ? 'Salvataggio...' : 'Salva Modifiche'}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
 
             {/* Modal Aggiungi Ospite */}
             {showAddGuestModal && (
