@@ -11,6 +11,26 @@ interface AdminDashboardProps {
 import { AdminSettings } from './AdminSettings';
 import { Settings } from 'lucide-react';
 
+const DIETARY_LABELS: Record<string, string> = {
+  gluten_free: 'Senza Glutine (Celiachia)',
+  lactose_free: 'Senza Lattosio',
+  vegetarian: 'Vegetariano',
+  vegan: 'Vegano',
+  no_nuts: 'Senza Frutta a Guscio',
+  no_shellfish: 'No Crostacei / Frutti di mare',
+  kosher_halal: 'Kosher / Halal',
+};
+
+const ALL_DIETARY_OPTIONS = [
+  { id: 'gluten_free', label: 'Senza Glutine' },
+  { id: 'lactose_free', label: 'Senza Lattosio' },
+  { id: 'vegetarian', label: 'Vegetariano' },
+  { id: 'vegan', label: 'Vegano' },
+  { id: 'no_nuts', label: 'No Frutta a Guscio' },
+  { id: 'no_shellfish', label: 'No Frutti di mare' },
+  { id: 'kosher_halal', label: 'Kosher / Halal' },
+];
+
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
   const [activeTab, setActiveTab] = useState<'guests' | 'gifts' | 'add' | 'places' | 'settings' | 'faq'>('guests');
   const [guests, setGuests] = useState<any[]>([]);
@@ -64,6 +84,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
       is_child: Boolean(guest.is_child),
       cluster_id: guest.cluster_id,
       is_attending: guest.is_attending,
+      dietary_tags: Array.isArray(guest.dietary_tags) ? [...guest.dietary_tags] : [],
       dietary_notes: guest.dietary_notes || '',
       song_request: guest.song_request || ''
     });
@@ -361,6 +382,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
   const pendingAdults = pending.filter(g => !g.is_child).length;
   const pendingChildren = pending.filter(g => Boolean(g.is_child)).length;
 
+  const guestsWithIntolerances = guests.filter(g =>
+    (g.dietary_tags && g.dietary_tags.some((t: string) => t && t !== 'none')) ||
+    (g.dietary_notes && g.dietary_notes.trim())
+  );
+
   const filteredGuests = guests.filter(g => {
     const s = searchQuery.toLowerCase();
     const fullName = `${g?.first_name || ''} ${g?.last_name || ''}`.toLowerCase();
@@ -437,10 +463,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
   };
 
   const handleDownloadIntolerances = () => {
-    const rows = [["Nome", "Cognome", "Famiglia", "Intolleranze/Note Alimentari"]];
-    guests.filter(g => g.dietary_notes).forEach(g => {
-      rows.push([g.first_name, g.last_name, g.clusters?.family_name || '', `"${g.dietary_notes.replace(/"/g, '""')}"`]);
-    });
+    const rows = [["Nome", "Cognome", "Famiglia", "Stato", "Intolleranze/Preferenze", "Note Aggiuntive"]];
+    guests
+      .filter(g => {
+        const hasTags = g.dietary_tags && g.dietary_tags.some((t: string) => t && t !== 'none');
+        const hasNotes = g.dietary_notes && g.dietary_notes.trim();
+        return hasTags || hasNotes;
+      })
+      .forEach(g => {
+        const tagsStr = (g.dietary_tags || [])
+          .filter((t: string) => t && t !== 'none')
+          .map((t: string) => DIETARY_LABELS[t] || t)
+          .join(', ');
+        const notesStr = g.dietary_notes ? g.dietary_notes.trim() : '';
+        const statusStr = g.is_attending === true ? 'Confermato' : g.is_attending === false ? 'Declinato' : 'In Attesa';
+        const familyName = g.clusters?.family_name || (Array.isArray(g.clusters) && g.clusters[0]?.family_name) || '';
+        rows.push([
+          g.first_name,
+          g.last_name,
+          familyName,
+          statusStr,
+          `"${tagsStr.replace(/"/g, '""')}"`,
+          `"${notesStr.replace(/"/g, '""')}"`
+        ]);
+      });
     downloadCSV("intolleranze.csv", rows);
   };
 
@@ -656,7 +702,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                   <Users className="w-4 h-4" /> Gestione Famiglie ({existingClusters.length})
                 </button>
                 <button onClick={handleDownloadIntolerances} className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-rose-50 text-rose-700 body font-semibold border border-rose-200 hover:bg-rose-100 transition-colors">
-                  <AlertTriangle className="w-4 h-4" /> Scarica CSV Intolleranze
+                  <AlertTriangle className="w-4 h-4" /> Scarica CSV Intolleranze {guestsWithIntolerances.length > 0 ? `(${guestsWithIntolerances.length})` : ''}
                 </button>
                 <button onClick={handleDownloadSongs} className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-blue-50 text-blue-700 body font-semibold border border-blue-200 hover:bg-blue-100 transition-colors">
                   <Music className="w-4 h-4" /> Scarica CSV Canzoni
@@ -817,7 +863,40 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                               </select>
                             </td>
                             <td className="p-2">
-                              <input type="text" value={editData.dietary_notes} onChange={e => setEditData({ ...editData, dietary_notes: e.target.value })} className="w-full px-2 py-1 rounded body border border-blush/40 bg-white" placeholder="Nessuna" />
+                              <div className="flex flex-col gap-1.5 min-w-[200px]">
+                                <div className="flex flex-wrap gap-1">
+                                  {ALL_DIETARY_OPTIONS.map(opt => {
+                                    const isSelected = (editData.dietary_tags || []).includes(opt.id);
+                                    return (
+                                      <button
+                                        key={opt.id}
+                                        type="button"
+                                        onClick={() => {
+                                          const current = editData.dietary_tags || [];
+                                          const next = isSelected
+                                            ? current.filter((t: string) => t !== opt.id)
+                                            : [...current.filter((t: string) => t !== 'none'), opt.id];
+                                          setEditData({ ...editData, dietary_tags: next });
+                                        }}
+                                        className={`px-1.5 py-0.5 rounded text-[9px] font-semibold transition-colors border ${
+                                          isSelected
+                                            ? 'bg-amber-100 text-amber-900 border-amber-300'
+                                            : 'bg-white text-gray-500 border-gray-200 hover:border-amber-200'
+                                        }`}
+                                      >
+                                        {opt.label}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                                <input
+                                  type="text"
+                                  value={editData.dietary_notes}
+                                  onChange={e => setEditData({ ...editData, dietary_notes: e.target.value })}
+                                  className="w-full px-2 py-1 rounded body border border-blush/40 bg-white text-xs"
+                                  placeholder="Note intolleranze..."
+                                />
+                              </div>
                             </td>
                             <td className="p-2">
                               <input type="text" value={editData.song_request} onChange={e => setEditData({ ...editData, song_request: e.target.value })} className="w-full px-2 py-1 rounded body border border-blush/40 bg-white" placeholder="Nessuna" />
@@ -872,11 +951,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onLogout }) => {
                               {g.is_attending === null && <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 uppercase tracking-widest">In Attesa</span>}
                             </td>
                             <td className="p-4">
-                              {g.dietary_notes && (
-                                <div className="flex items-center gap-1.5 body text-rose-600 bg-rose-50 px-2 py-1 rounded-md border border-rose-100 inline-flex">
-                                  <AlertTriangle className="w-3.5 h-3.5" />
-                                  <span className="truncate max-w-[150px]" title={g.dietary_notes}>{g.dietary_notes}</span>
+                              {((g.dietary_tags && g.dietary_tags.filter((t: string) => t && t !== 'none').length > 0) || (g.dietary_notes && g.dietary_notes.trim())) ? (
+                                <div className="flex flex-col gap-1.5 max-w-[220px]">
+                                  {g.dietary_tags && g.dietary_tags.filter((t: string) => t && t !== 'none').length > 0 && (
+                                    <div className="flex flex-wrap gap-1">
+                                      {g.dietary_tags.filter((t: string) => t && t !== 'none').map((tag: string) => (
+                                        <span
+                                          key={tag}
+                                          className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200"
+                                        >
+                                          {DIETARY_LABELS[tag] || tag}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+                                  {g.dietary_notes && g.dietary_notes.trim() && (
+                                    <div
+                                      className="flex items-center gap-1.5 text-xs text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200"
+                                      title={g.dietary_notes}
+                                    >
+                                      <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-rose-500" />
+                                      <span className="truncate">{g.dietary_notes}</span>
+                                    </div>
+                                  )}
                                 </div>
+                              ) : (
+                                <span className="text-xs text-burgundy/30">-</span>
                               )}
                             </td>
                             <td className="p-4">
