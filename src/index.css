@@ -23,7 +23,8 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: only light !important;
+  forced-color-adjust: none;
 
   /* ========================================================
      🎯 PUNTO UNICO DI CONFIGURAZIONE FONT PER TUTTO IL SITO
@@ -82,12 +83,24 @@
   --title-lg-line-height: var(--title-line-height);
 }
 
-/* Disabilita la modalità notte ed applica il tema chiaro a tutti gli elementi */
+/* Disabilita qualsiasi modalità notte / Auto Dark Mode e forza sempre il tema chiaro */
+:root,
 html,
 body {
-  color-scheme: light !important;
+  color-scheme: only light !important;
+  forced-color-adjust: none;
   background-color: #faf2f2;
   color: #4a151d;
+}
+
+*,
+*::before,
+*::after,
+button,
+input,
+select,
+textarea {
+  color-scheme: only light !important;
 }
 
 html,
@@ -97,7 +110,16 @@ input,
 select,
 textarea {
   font-family: var(--font-site);
-  color-scheme: light !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  html,
+  body {
+    color-scheme: only light !important;
+    background-color: #faf2f2 !important;
+    color: #4a151d !important;
+  }
 }
 
 body {

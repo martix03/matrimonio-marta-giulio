@@ -453,6 +453,7 @@ export const InteractiveMap: React.FC = () => {
                         defaultZoom={11}
                         defaultCenter={{ lat: 45.075, lng: 7.55 }}
                         mapId="DEMO_MAP_ID"
+                        colorScheme="LIGHT"
                         disableDefaultUI={true}
                         zoomControl={true}
                         gestureHandling="greedy"
