@@ -155,10 +155,10 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
 
   if (!cluster) {
     return (
-      <section id="rsvp" className="relative bg-[#fbf5f4] overflow-hidden">
+      <section id="rsvp" className="relative bg-[#fbf5f4] dark:bg-[#230e14] overflow-hidden">
         {/* Sfondo rombi dietro a RsvpStepper */}
         <div
-          className="absolute -inset-8 pointer-events-none z-0 bg-cover bg-no-repeat opacity-70 rsvp-bg-rombi"
+          className="absolute -inset-8 pointer-events-none z-0 bg-cover bg-no-repeat opacity-70 dark:opacity-10 rsvp-bg-rombi"
           style={{
             backgroundImage: `url(${rombiBg})`,
           }}
@@ -170,12 +170,12 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
 
             <div className="flex flex-col items-start lg:items-center mt-6">
               <Rsvp className="h-16 lg:h-20 w-auto mb-2" />
-              <p className="body text-[#4a151d]/75 max-w-md mb-8 text-left lg:text-center">
+              <p className="body text-[#4a151d]/75 dark:text-[#fbf5f4]/80 max-w-md mb-8 text-left lg:text-center">
                 Per confermare la partecipazione per te e per i componenti del
                 tuo nucleo familiare, accedi inserendo il tuo nome e cognome.{" "}
                 <br />
                 <br />
-                <strong className="font-semibold text-[#4a151d] block">
+                <strong className="font-semibold text-[#4a151d] dark:text-[#fbf5f4] block">
                   Vi chiediamo gentilmente di confermare entro il
                 </strong>
                 <Aprile15 className="w-20 pt-2 block mx-0 lg:mx-auto" />
@@ -194,10 +194,10 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
   }
 
   return (
-    <section id="rsvp" className="relative bg-[#fbf5f4] overflow-hidden">
+    <section id="rsvp" className="relative bg-[#fbf5f4] dark:bg-[#230e14] overflow-hidden">
       {/* Sfondo rombi dietro a RsvpStepper */}
       <div
-        className="absolute -inset-8 pointer-events-none z-0 bg-cover bg-no-repeat opacity-70 rsvp-bg-rombi"
+        className="absolute -inset-8 pointer-events-none z-0 bg-cover bg-no-repeat opacity-70 dark:opacity-10 rsvp-bg-rombi"
         style={{
           backgroundImage: `url(${rombiBg})`,
         }}
@@ -208,16 +208,16 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
         <div className="flex flex-col items-start lg:items-center mt-6">
           <Rsvp className="h-16 lg:h-20 w-auto mb-2" />
 
-          <p className="body text-bordeaux text-left lg:text-center">
+          <p className="body text-bordeaux dark:text-[#fbf5f4]/90 text-left lg:text-center">
             Gruppo:{" "}
-            <strong className="text-bordeaux font-semibold">
+            <strong className="text-bordeaux dark:text-[#fbf5f4] font-semibold">
               {cluster.family_name}
             </strong>{" "}
             · {clusterGuests.length}{" "}
             {clusterGuests.length === 1 ? "ospite" : "ospiti"}
           </p>
           {!showRecap && (
-            <p className="body font-semibold text-bordeaux mt-2 text-left lg:text-center">
+            <p className="body font-semibold text-bordeaux dark:text-[#fbf5f4] mt-2 text-left lg:text-center">
               <span className="block">
                 {isSingleGuest ? "Ti" : "Vi"} chiediamo gentilmente di
                 confermare entro il
@@ -245,7 +245,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 >
                   <path
                     d="M 0 12 C 12.5 6, 37.5 6, 50 12 C 62.5 18, 87.5 18, 100 12 C 112.5 6, 137.5 6, 150 12 C 162.5 18, 187.5 18, 200 12 C 212.5 6, 237.5 6, 250 12 C 262.5 18, 287.5 18, 300 12"
-                    stroke="#667b4e"
+                    className="stroke-[#667b4e] dark:stroke-[#9bb380]"
                     strokeOpacity="0.5"
                     strokeWidth="2"
                     strokeLinecap="round"
@@ -266,7 +266,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 >
                   <path
                     d="M 0 12 C 12.5 6, 37.5 6, 50 12 C 62.5 18, 87.5 18, 100 12 C 112.5 6, 137.5 6, 150 12 C 162.5 18, 187.5 18, 200 12 C 212.5 6, 237.5 6, 250 12 C 262.5 18, 287.5 18, 300 12"
-                    stroke="#4a151d"
+                    className="stroke-[#4a151d] dark:stroke-[#dfb0b0]"
                     strokeWidth="2.5"
                     strokeLinecap="round"
                   />
@@ -293,8 +293,8 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                         isPassed
                           ? "bg-burgundy text-paper"
                           : isActive
-                            ? "bg-blush text-burgundy ring-blush/30"
-                            : "bg-paper text-burgundy/60 border border-blush/40"
+                            ? "bg-blush text-burgundy dark:bg-[#de868a] dark:text-[#1b0a0e] ring-blush/30"
+                            : "bg-paper dark:bg-[#2c131a] text-burgundy/60 dark:text-[#fbf5f4]/60 border border-blush/40 dark:border-blush/25"
                       }`}
                     >
                       {isPassed ? (
@@ -311,23 +311,23 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
         )}
 
         {/* Main Card */}
-        <div className="relative p-6 mb-16 rounded-4xl bg-[#fffcf7] border-blush/30 overflow-hidden">
+        <div className="relative p-6 mb-16 rounded-4xl bg-[#fffcf7] dark:bg-[#2c131a] border border-transparent dark:border-blush/25 overflow-hidden">
           <div className="relative z-10">
             {savedSuccess ? (
               /* Success Completion Screen */
               <div className="text-center py-6 animate-fade-in relative">
-                <div className="w-16 h-16 rounded-full bg-blush-soft text-burgundy flex items-center justify-center mx-auto mb-4 border border-blush/40 shadow-sm">
+                <div className="w-16 h-16 rounded-full bg-blush-soft dark:bg-[#fde7e2] text-burgundy flex items-center justify-center mx-auto mb-4 border border-blush/40 shadow-sm">
                   <CarloFace className="w-8 h-8 object-contain" />
                 </div>
-                <p className="titolo font-semibold text-burgundy mb-2">
+                <p className="titolo font-semibold text-burgundy dark:text-[#fbf5f4] mb-2">
                   Grazie, {cluster.family_name}!
                 </p>
-                <p className="body text-burgundy/80 max-w-md mx-auto mb-6">
+                <p className="body text-burgundy/80 dark:text-[#fbf5f4]/80 max-w-md mx-auto mb-6">
                   {isSingleGuest
                     ? "Le tue risposte sono state salvate con successo."
                     : "Le vostre risposte sono state salvate con successo."}
                   {hasAttending ? (
-                    <span className="block mt-2 font-medium text-burgundy">
+                    <span className="block mt-2 font-medium text-burgundy dark:text-[#fde7e2]">
                       Siamo felicissimi di {isSingleGuest ? "averti" : "avervi"}{" "}
                       con noi a Cascina Ranverso il 29 Maggio 2027!
                     </span>
@@ -355,13 +355,13 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
             ) : hasAlreadyResponded && !isEditing ? (
               /* Already Responded Card */
               <div className="text-center py-6 animate-fade-in relative">
-                <CarloFace className="w-20 h-20 rounded-full p-2 bg-[#FFF] text-burgundy flex items-center justify-center mx-auto mb-4 border border-blush/40 shadow-sm" />
-                <h3 className="titolo font-semibold text-bordeaux mb-2">
+                <CarloFace className="w-20 h-20 rounded-full p-2 bg-[#FFF] dark:bg-[#fbf5f4] text-burgundy flex items-center justify-center mx-auto mb-4 border border-blush/40 shadow-sm" />
+                <h3 className="titolo font-semibold text-bordeaux dark:text-[#fbf5f4] mb-2">
                   {isSingleGuest
                     ? "Hai risposto all'invito!"
                     : "Avete risposto all'invito!"}
                 </h3>
-                <p className="body text-bordeaux/80 max-w-md mx-auto mb-6 leading-relaxed">
+                <p className="body text-bordeaux/80 dark:text-[#fbf5f4]/80 max-w-md mx-auto mb-6 leading-relaxed">
                   {hasAttending ? (
                     isSingleGuest ? (
                       <span>
@@ -371,7 +371,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                     ) : (
                       <span>
                         Avete confermato la presenza per{" "}
-                        <strong className="text-bordeaux">
+                        <strong className="text-bordeaux dark:text-[#fde7e2]">
                           {attendingGuests.length}{" "}
                           {attendingGuests.length === 1 ? "persona" : "persone"}
                         </strong>{" "}
@@ -395,17 +395,17 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                       key={g.id}
                       className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl body font-medium border shadow-xs ${
                         g.is_attending
-                          ? "bg-blush-soft text-burgundy border-blush/40"
-                          : "bg-cream text-burgundy/60 border-blush/20"
+                          ? "bg-blush-soft dark:bg-[#3d101b] text-burgundy dark:text-[#fbf5f4] border-blush/40 dark:border-blush/30"
+                          : "bg-cream dark:bg-[#1f0c11] text-burgundy/60 dark:text-[#fbf5f4]/60 border-blush/20"
                       }`}
                     >
                       {g.is_attending ? (
                         <Check
-                          className="w-3.5 h-3.5 text-burgundy"
+                          className="w-3.5 h-3.5 text-burgundy dark:text-[#9bb380]"
                           strokeWidth={2.5}
                         />
                       ) : (
-                        <X className="w-3.5 h-3.5 text-burgundy/50" />
+                        <X className="w-3.5 h-3.5 text-burgundy/50 dark:text-[#fbf5f4]/50" />
                       )}
                       <span className="body">
                         {g.first_name} {g.last_name}
@@ -438,7 +438,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 {/* STEP 1: Individual Member Attendance */}
                 {step === 1 && (
                   <div className="animate-fade-in">
-                    <h3 className="titolo font-semibold text-bordeaux">
+                    <h3 className="titolo font-semibold text-bordeaux dark:text-[#fbf5f4]">
                       Presenza
                     </h3>
 
@@ -455,10 +455,10 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                           >
                             <div className="flex items-center gap-3">
                               <div>
-                                <span className="sottotitolo font-semibold text-bordeaux block leading-tight">
+                                <span className="sottotitolo font-semibold text-bordeaux dark:text-[#fbf5f4] block leading-tight">
                                   {guest.first_name} {guest.last_name}
                                 </span>
-                                <span className="body text-bordeaux/60 font-medium">
+                                <span className="body text-bordeaux/60 dark:text-[#dfb0b0] font-medium">
                                   {guest.is_child ? "Bambino" : "Adulto"}
                                 </span>
                               </div>
@@ -474,7 +474,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl body font-semibold flex items-center justify-center gap-1.5 transition-all ${
                                   isAttending
                                     ? "bg-burgundy text-paper shadow-sm"
-                                    : "bg-paper text-bordeaux/80 border border-blush/40 hover:border-burgundy"
+                                    : "bg-paper dark:bg-[#1f0c11] text-bordeaux/80 dark:text-[#fbf5f4]/85 border border-blush/40 dark:border-blush/30 hover:border-burgundy dark:hover:border-[#de868a]"
                                 }`}
                               >
                                 <CheckCircle2 className="w-4 h-4 text-blush" />
@@ -489,7 +489,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl body font-semibold flex items-center justify-center gap-1.5 transition-all ${
                                   isDeclined
                                     ? "bg-burgundy text-paper shadow-sm"
-                                    : "bg-paper text-bordeaux/80 border border-blush/40 hover:border-burgundy"
+                                    : "bg-paper dark:bg-[#1f0c11] text-bordeaux/80 dark:text-[#fbf5f4]/85 border border-blush/40 dark:border-blush/30 hover:border-burgundy dark:hover:border-[#de868a]"
                                 }`}
                               >
                                 <XCircle className="w-4 h-4 text-blush" />
@@ -502,19 +502,19 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                     </div>
 
                     {/* Summary Status of Selections */}
-                    <div className="body flex items-center justify-between px-2 pt-1 font-medium text-bordeaux">
+                    <div className="body flex items-center justify-between px-2 pt-1 font-medium text-bordeaux dark:text-[#fbf5f4]/90">
                       <span>
                         Presenti:{" "}
-                        <strong className="text-bordeaux font-semibold">
+                        <strong className="text-bordeaux dark:text-[#fbf5f4] font-semibold">
                           {attendingGuests.length}
                         </strong>{" "}
                         · Assenti:{" "}
-                        <strong className="text-bordeaux font-semibold">
+                        <strong className="text-bordeaux dark:text-[#fbf5f4] font-semibold">
                           {declinedGuests.length}
                         </strong>
                       </span>
                       {unconfirmedGuests.length > 0 && (
-                        <span className="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 body">
+                        <span className="text-amber-700 dark:text-amber-200 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-700/50 body">
                           {unconfirmedGuests.length} da confermare
                         </span>
                       )}
@@ -558,7 +558,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 {step === 2 && (
                   <div className="relative z-10 space-y-4 animate-fade-in">
                     <div className="flex items-center justify-between">
-                      <h3 className="titolo font-semibold text-bordeaux">
+                      <h3 className="titolo font-semibold text-bordeaux dark:text-[#fbf5f4]">
                         Esigenze Alimentari
                       </h3>
                     </div>
@@ -568,7 +568,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                         <div key={guest.id} className="space-y-4">
                           {/* Guest Header */}
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="sottotitolo font-semibold text-bordeaux">
+                            <span className="sottotitolo font-semibold text-bordeaux dark:text-[#fbf5f4]">
                               {guest.first_name} {guest.last_name}
                             </span>
                           </div>
@@ -590,7 +590,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                     className={`px-3 py-1.5 rounded-xl body font-medium transition-all ${
                                       selected
                                         ? "bg-burgundy text-paper shadow-sm"
-                                        : "bg-paper text-bordeaux/80 border border-blush/40 hover:border-burgundy"
+                                        : "bg-paper dark:bg-[#1f0c11] text-bordeaux/80 dark:text-[#fbf5f4]/85 border border-blush/40 dark:border-blush/30 hover:border-burgundy dark:hover:border-[#de868a]"
                                     }`}
                                   >
                                     {opt.label}
@@ -601,7 +601,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                           </div>
 
                           {/* Notes input */}
-                          <div className="w-full h-10 px-3.5 rounded-xl border border-blush/40 bg-paper flex items-center focus-within:border-burgundy transition-colors overflow-hidden">
+                          <div className="w-full h-10 px-3.5 rounded-xl border border-blush/40 dark:border-blush/30 bg-paper dark:bg-[#1f0c11] flex items-center focus-within:border-burgundy dark:focus-within:border-[#de868a] transition-colors overflow-hidden">
                             <input
                               type="text"
                               value={guest.dietary_notes || ""}
@@ -611,7 +611,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 })
                               }
                               placeholder="Altre allergie o note particolari..."
-                              className="w-[125%] origin-left sottotilo text-bordeaux bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40"
+                              className="w-[125%] origin-left sottotilo text-bordeaux dark:text-[#fbf5f4] bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40 dark:placeholder:text-[#fbf5f4]/40"
                             />
                           </div>
 
@@ -628,7 +628,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 }
                                 className="w-4 h-4 rounded text-burgundy focus:ring-burgundy accent-burgundy"
                               />
-                              <span className="body text-burgundy/90 font-medium flex items-center gap-1">
+                              <span className="body text-burgundy/90 dark:text-[#fbf5f4]/90 font-medium flex items-center gap-1">
                                 <Bus className="w-3.5 h-3.5 text-blush" />
                                 Riserva posto sulla navetta serale di rientro
                                 per questo ospite
@@ -661,10 +661,10 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 {step === 3 && (
                   <div className="space-y-6 animate-fade-in">
                     <div className="text-left">
-                      <h3 className="titolo font-semibold w-fit text-bordeaux">
+                      <h3 className="titolo font-semibold w-fit text-bordeaux dark:text-[#fbf5f4]">
                         La canzone per la festa
                       </h3>
-                      <p className="body text-bordeaux/70 mt-1">
+                      <p className="body text-bordeaux/70 dark:text-[#fbf5f4]/75 mt-1">
                         Quale canzone vi farà correre a ballare?
                       </p>
                     </div>
@@ -672,10 +672,10 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                     <div className="space-y-4">
                       {attendingGuests.map((guest) => (
                         <div key={guest.id} className="">
-                          <label className="block body font-semibold text-bordeaux mb-1.5">
+                          <label className="block body font-semibold text-bordeaux dark:text-[#fbf5f4] mb-1.5">
                             Canzone preferita di {guest.first_name}:
                           </label>
-                          <div className="w-full h-10 px-3.5 rounded-xl border border-blush/50 bg-paper flex items-center focus-within:border-burgundy transition-colors overflow-hidden">
+                          <div className="w-full h-10 px-3.5 rounded-xl border border-blush/50 dark:border-blush/30 bg-paper dark:bg-[#1f0c11] flex items-center focus-within:border-burgundy dark:focus-within:border-[#de868a] transition-colors overflow-hidden">
                             <input
                               type="text"
                               value={guest.song_request}
@@ -685,7 +685,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 })
                               }
                               placeholder="es. Gigi D'Agostino - L'Amour Toujours"
-                              className="w-[125%] origin-left scale-[0.8] sottotitolo text-bordeaux bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40"
+                              className="w-[125%] origin-left scale-[0.8] sottotitolo text-bordeaux dark:text-[#fbf5f4] bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40 dark:placeholder:text-[#fbf5f4]/40"
                             />
                           </div>
                         </div>
@@ -714,10 +714,10 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 {step === 4 && (
                   <div className="space-y-6 animate-fade-in">
                     <div className="text-left mb-6">
-                      <h3 className="titolo font-semibold text-bordeaux">
+                      <h3 className="titolo font-semibold text-bordeaux dark:text-[#fbf5f4]">
                         Riepilogo Risposte
                       </h3>
-                      <p className="body text-bordeaux/70 mt-1">
+                      <p className="body text-bordeaux/70 dark:text-[#fbf5f4]/75 mt-1">
                         Controlla le scelte prima di confermare.
                       </p>
                     </div>
@@ -726,24 +726,24 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                       {/* Attending guests list */}
                       {attendingGuests.length > 0 && (
                         <div className="body space-y-3">
-                          <div className="body uppercase tracking-wider font-semibold text-bordeaux flex items-center gap-1.5">
+                          <div className="body uppercase tracking-wider font-semibold text-bordeaux dark:text-[#dfb0b0] flex items-center gap-1.5">
                             <span>Ospiti Presenti:</span>
                           </div>
                           {attendingGuests.map((guest) => (
                             <div
                               key={guest.id}
-                              className="text-s text-bordeaux space-y-1 pb-2 border-b border-blush/10"
+                              className="text-s text-bordeaux dark:text-[#fbf5f4] space-y-1 pb-2 border-b border-blush/10 dark:border-blush/20"
                             >
                               <div className="font-semibold flex items-baseline">
                                 <span>
                                   {guest.first_name} {guest.last_name}
                                 </span>
-                                <span className="body text-bordeaux pl-2">
+                                <span className="body text-bordeaux dark:text-[#dfb0b0] pl-2">
                                   {guest.is_child ? "Bambino" : "Adulto"}
                                 </span>
                               </div>
                               {(guest.dietary_tags || []).length > 0 && (
-                                <div className="body text-bordeaux/70">
+                                <div className="body text-bordeaux/70 dark:text-[#fbf5f4]/75">
                                   Menu:{" "}
                                   {(guest.dietary_tags || []).includes("none")
                                     ? "Nessuna intolleranza"
@@ -758,20 +758,20 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 </div>
                               )}
                               {guest.dietary_notes && (
-                                <div className="body text-bordeaux/70 italic">
+                                <div className="body text-bordeaux/70 dark:text-[#fbf5f4]/75 italic">
                                   Note: "{guest.dietary_notes}"
                                 </div>
                               )}
                               {settings.features?.enableShuttleBuses &&
                                 guest.bus_seat_reserved && (
-                                  <div className="body text-bordeaux/80 font-medium flex items-center gap-1.5">
-                                    <Bus className="w-3.5 h-3.5 text-bordeaux" />
+                                  <div className="body text-bordeaux/80 dark:text-[#fbf5f4]/85 font-medium flex items-center gap-1.5">
+                                    <Bus className="w-3.5 h-3.5 text-bordeaux dark:text-[#dfb0b0]" />
                                     <span>Posto navetta riservato</span>
                                   </div>
                                 )}
                               {guest.song_request && (
-                                <div className="body text-bordeaux/80 flex items-center gap-1.5">
-                                  <Music className="w-3.5 h-3.5 text-bordeaux" />
+                                <div className="body text-bordeaux/80 dark:text-[#fbf5f4]/85 flex items-center gap-1.5">
+                                  <Music className="w-3.5 h-3.5 text-bordeaux dark:text-[#dfb0b0]" />
                                   <span>
                                     Brano per il DJ: "{guest.song_request}"
                                   </span>
@@ -785,8 +785,8 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                       {/* Declined guests list */}
                       {declinedGuests.length > 0 && (
                         <div className="space-y-1.5 pt-2 border-t border-blush/20">
-                          <div className="body uppercase tracking-wider font-semibold text-burgundy/60 flex items-center gap-1.5">
-                            <X className="w-3.5 h-3.5 text-burgundy/60" />
+                          <div className="body uppercase tracking-wider font-semibold text-burgundy/60 dark:text-[#fbf5f4]/60 flex items-center gap-1.5">
+                            <X className="w-3.5 h-3.5 text-burgundy/60 dark:text-[#fbf5f4]/60" />
                             <span>
                               Ospiti Assenti ({declinedGuests.length}):
                             </span>
@@ -794,12 +794,12 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                           {declinedGuests.map((guest) => (
                             <div
                               key={guest.id}
-                              className="body text-burgundy/70 pl-2 flex items-center justify-between"
+                              className="body text-burgundy/70 dark:text-[#fbf5f4]/70 pl-2 flex items-center justify-between"
                             >
                               <span>
                                 {guest.first_name} {guest.last_name}
                               </span>
-                              <span className="text-[10px] text-burgundy/50 italic">
+                              <span className="text-[10px] text-burgundy/50 dark:text-[#fbf5f4]/50 italic">
                                 Non parteciperà
                               </span>
                             </div>

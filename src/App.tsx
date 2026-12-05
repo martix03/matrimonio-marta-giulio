@@ -12,8 +12,10 @@ import { Footer } from './components/Footer';
 import { MagicLinkModal } from './components/auth/MagicLinkModal';
 import { useSettings } from './contexts/SettingsContext';
 import { AdminDashboard } from './components/admin/AdminDashboard';
+import { useSystemTheme } from './hooks/useSystemTheme';
 
 export function App() {
+  useSystemTheme();
   const { settings } = useSettings();
   const {
     cluster,
@@ -33,7 +35,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbf5f4] text-[#4a151d] font-sans selection:bg-[#e5edd8] selection:text-[#4a151d] flex flex-col">
+    <div className="min-h-screen bg-[#fbf5f4] dark:bg-[#1b0a0e] text-[#4a151d] dark:text-[#fbf5f4] font-sans selection:bg-[#e5edd8] selection:text-[#4a151d] dark:selection:bg-[#8c2035] dark:selection:text-[#fbf5f4] flex flex-col transition-colors duration-300">
       {/* Top Fixed Navbar */}
       <Navbar
         cluster={cluster}

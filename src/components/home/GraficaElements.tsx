@@ -115,7 +115,7 @@ export const MartaGiulio: React.FC<{ className?: string }> = ({
     <img
       src={martaGiulio}
       alt=""
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none svg-calligraphy-adaptive ${className}`}
     />
   );
 };
@@ -139,7 +139,7 @@ export const CascinaRanverso: React.FC<{ className?: string }> = ({
     <img
       src={cascinaRanverso}
       alt=""
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none svg-calligraphy-adaptive ${className}`}
     />
   );
 };
@@ -149,7 +149,7 @@ export const Ore17: React.FC<{ className?: string }> = ({ className = "" }) => {
     <img
       src={ore17}
       alt=""
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none svg-calligraphy-adaptive ${className}`}
     />
   );
 };
@@ -161,7 +161,7 @@ export const Aprile15: React.FC<{ className?: string }> = ({
     <img
       src={aprile15}
       alt=""
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none svg-calligraphy-adaptive ${className}`}
     />
   );
 };
@@ -310,7 +310,7 @@ export const Rsvp: React.FC<{ className?: string }> = ({ className = "" }) => {
     <img
       src={rsvp}
       alt=""
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none svg-calligraphy-adaptive ${className}`}
     />
   );
 };
@@ -408,7 +408,7 @@ export const Data: React.FC<{ className?: string }> = ({ className = "" }) => {
     <img
       src={data}
       alt=""
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none svg-calligraphy-adaptive ${className}`}
     />
   );
 };
@@ -418,7 +418,7 @@ export const Count: React.FC<{ className?: string }> = ({ className = "" }) => {
     <img
       src={count}
       alt=""
-      className={`pointer-events-none select-none ${className}`}
+      className={`pointer-events-none select-none svg-calligraphy-adaptive ${className}`}
     />
   );
 };

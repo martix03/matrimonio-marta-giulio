@@ -74,7 +74,7 @@ export const WeddingRegistry: React.FC<WeddingRegistryProps> = ({
   const suggestedReason = `Regalo Matrimonio - ${cluster ? cluster.family_name : "Marta e Giulio"}`;
 
   return (
-    <section id="lista-nozze" className="bg-[#fffcf7]">
+    <section id="lista-nozze" className="bg-[#fffcf7] dark:bg-[#1b0a0e]">
       <SectionBannerRosa
         title={Viaggio}
         subtitle={
@@ -109,7 +109,7 @@ export const WeddingRegistry: React.FC<WeddingRegistryProps> = ({
         />
       </div>
 
-      <div className="bg-[#fbf5f4]">
+      <div className="bg-[#fbf5f4] dark:bg-[#230e14]">
         <SectionBannerVerde
           title={ListaNozze}
           subtitle={
@@ -127,28 +127,28 @@ export const WeddingRegistry: React.FC<WeddingRegistryProps> = ({
             <Orchidea className="hidden lg:block mr-16 w-28 -scale-x-100 xl:w-36 h-auto shrink-0 pointer-events-none select-none z-0" />
 
             {/* Card IBAN & Dettagli */}
-            <div className="w-full max-w-xl p-5 sm:p-7 rounded-2xl bg-[#fffcf7] border border-blush/30 shadow-xs">
+            <div className="w-full max-w-xl p-5 sm:p-7 rounded-2xl bg-[#fffcf7] dark:bg-[#2c131a] border border-blush/30 dark:border-blush/25 shadow-xs">
               <div className="relative z-10 space-y-3.5 text-center max-w-md mx-auto">
                 <div>
-                  <div className="body uppercase tracking-wider font-semibold text-bordeaux/60">
+                  <div className="body uppercase tracking-wider font-semibold text-bordeaux/60 dark:text-[#dfb0b0]">
                     Intestatario:
                   </div>
-                  <div className="sottotitolo font-semibold text-bordeaux">
+                  <div className="sottotitolo font-semibold text-bordeaux dark:text-[#fbf5f4]">
                     {settings.registry.holder}
                   </div>
                 </div>
 
                 <div>
-                  <div className="body uppercase tracking-wider font-semibold text-bordeaux/60 pt-1">
+                  <div className="body uppercase tracking-wider font-semibold text-bordeaux/60 dark:text-[#dfb0b0] pt-1">
                     IBAN:
                   </div>
                   <div className="flex flex-col gap-3 items-center mt-1">
-                    <span className="font-mono w-fit px-3 py-1 rounded-md bg-[#fffcf7] font-bold text-bordeaux break-all select-all">
+                    <span className="font-mono w-fit px-3 py-1 rounded-md bg-[#fffcf7] dark:bg-[#1f0c11] font-bold text-bordeaux dark:text-[#fbf5f4] break-all select-all">
                       {settings.registry.iban}
                     </span>
                     <button
                       onClick={handleCopyIban}
-                      className="w-fit px-5 py-2.5 rounded-xl bg-bordeaux hover:bg-bordeaux-light text-paper body font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm mx-auto cursor-pointer"
+                      className="w-fit px-5 py-2.5 rounded-xl bg-bordeaux dark:bg-[#8c2035] hover:bg-bordeaux-light dark:hover:bg-[#a62841] text-paper body font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm mx-auto cursor-pointer"
                       title="Copia negli appunti"
                     >
                       {copiedIban ? (
@@ -167,10 +167,10 @@ export const WeddingRegistry: React.FC<WeddingRegistryProps> = ({
                 </div>
 
                 <div>
-                  <div className="body uppercase tracking-wider font-semibold text-bordeaux/60 pt-1">
+                  <div className="body uppercase tracking-wider font-semibold text-bordeaux/60 dark:text-[#dfb0b0] pt-1">
                     Causale suggerita:
                   </div>
-                  <div className="body font-medium text-bordeaux/80 italic mt-0.5">
+                  <div className="body font-medium text-bordeaux/80 dark:text-[#fbf5f4]/80 italic mt-0.5">
                     "{suggestedReason}"
                   </div>
                 </div>
