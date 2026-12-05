@@ -8,44 +8,25 @@
     <meta name="supported-color-schemes" content="only light" />
     <script>
       (function () {
-        var isSamsung = /SamsungBrowser/i.test(navigator.userAgent);
+        var ua = navigator.userAgent || '';
+        var uaBrands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+        var isSamsung =
+          /SamsungBrowser/i.test(ua) ||
+          uaBrands.some(function (b) { return /Samsung/i.test(b.brand); });
         var forceDarkPreview = /[?&]dark=1\b/.test(window.location.search);
+
         if (!isSamsung && !forceDarkPreview) {
           document.documentElement.classList.remove('dark');
           return;
         }
+
+        // Su Samsung Internet il filtro Force Dark agisce nel compositore grafico nascondendo
+        // prefers-color-scheme al JS: attiviamo direttamente il nostro tema Dark Notte Bordeaux
         var metaScheme = document.getElementById('meta-color-scheme');
-        if (metaScheme) metaScheme.setAttribute('content', 'light dark');
-
-        function enableSamsungDark(active) {
-          document.documentElement.classList.toggle('dark', active);
-          var metaTheme = document.getElementById('meta-theme-color');
-          if (metaTheme) metaTheme.setAttribute('content', active ? '#1b0a0e' : '#faf2f2');
-        }
-
-        if (forceDarkPreview || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          enableSamsungDark(true);
-          return;
-        }
-
-        // Rileva anche il Force Dark Mode proprietario di Samsung Internet tramite test pixel SVG su Canvas
-        var img = new Image();
-        img.onload = function () {
-          try {
-            var c = document.createElement('canvas');
-            c.width = 1;
-            c.height = 1;
-            var ctx = c.getContext('2d');
-            if (ctx) {
-              ctx.drawImage(img, 0, 0);
-              var p = ctx.getImageData(0, 0, 1, 1).data;
-              if (p[0] < 200 || p[1] < 200 || p[2] < 200) {
-                enableSamsungDark(true);
-              }
-            }
-          } catch (e) {}
-        };
-        img.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMSIgaGVpZ2h0PSIxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IndoaXRlIi8+PC9zdmc+';
+        if (metaScheme) metaScheme.setAttribute('content', 'dark');
+        var metaTheme = document.getElementById('meta-theme-color');
+        if (metaTheme) metaTheme.setAttribute('content', '#1b0a0e');
+        document.documentElement.classList.add('dark');
       })();
     </script>
     <meta name="description" content="Wedding Web App di Marta & Giulio — Dettagli, RSVP, Mappa, Navette e Lista Nozze." />
@@ -64,7 +45,7 @@
 
     <!-- Leaflet CSS for Interactive Map -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <script type="module" crossorigin src="/assets/index-9hsTAJgE.js"></script>
+    <script type="module" crossorigin src="/assets/index-BWPqj14l.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CxZDgpuo.css">
   </head>
   <body class="bg-cream dark:bg-[#1b0a0e] text-burgundy dark:text-[#fbf5f4] font-sans antialiased selection:bg-blush/30 selection:text-burgundy dark:selection:bg-[#8c2035] dark:selection:text-[#fbf5f4] min-h-screen transition-colors duration-300">
