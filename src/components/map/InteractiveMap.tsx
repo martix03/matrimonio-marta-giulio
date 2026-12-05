@@ -411,8 +411,8 @@ export const InteractiveMap: React.FC = () => {
           title={LuoghiUtili}
           subtitle={
             <>
-              I luoghi della cerimonia, del
-              <br /> ricevimento e i nostri posti del cuore.
+              La cascina, qualche indirizzo utile
+              <br />e i nostri posti del cuore.
             </>
           }
         />
@@ -542,7 +542,7 @@ export const InteractiveMap: React.FC = () => {
                           </span>
                           <span className="text-[10px] opacity-70 shrink-0">
                             {place.category === "ceremony"
-                              ? "Chiesa"
+                              ? "cascina"
                               : place.category === "reception"
                                 ? "Cascina"
                                 : place.food_type

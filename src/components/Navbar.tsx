@@ -54,6 +54,26 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
     { name: 'FAQ', href: '#faq' },
   ];
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setActiveSection(href);
+    setMobileMenuOpen(false);
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    const targetId = href.replace('#', '');
+    if (targetId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
@@ -63,7 +83,11 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         {/* Brand with Carlo avatar */}
-        <a href="#home" className="flex items-center gap-2.5 group">
+        <a
+          href="#home"
+          onClick={(e) => handleNavClick(e, '#home')}
+          className="flex items-center gap-2.5 group"
+        >
           <div className="w-12 h-12 rounded-full bg-avorio p-0.5 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
             <Logo className="w-full h-full object-contain" />
           </div>
@@ -78,7 +102,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => setActiveSection(link.href)}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className={`relative py-1 transition-all ${isActive
                     ? 'text-[#4a151d] font-bold after:w-full'
                     : 'text-[#4a151d]/75 hover:text-[#4a151d] hover:scale-105 after:w-0 hover:after:w-full'
@@ -134,10 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => {
-                    setActiveSection(link.href);
-                    setMobileMenuOpen(false);
-                  }}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className={`py-2.5 px-3.5 rounded-xl transition-all flex items-center justify-between ${isActive
                       ? 'bg-[#e5edd8] text-[#4a151d] font-bold border-l-4 border-[#667b4e]'
                       : 'hover:bg-blush-soft text-[#4a151d]/80'

@@ -255,15 +255,15 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
 
         {/* Wide Full-Width Burgundy RSVP Button (Matching grafica.svg) */}
         <div className="max-w-md mx-auto mb-4">
-          <a
-            href="#rsvp"
+          <button
+            type="button"
             onClick={onOpenRsvp}
             className="btn-primary w-full py-3.5 body font-semibold tracking-wider uppercase"
           >
             <span>
               {allResponded ? "Modifica presenza" : "Conferma presenza"}
             </span>
-          </a>
+          </button>
         </div>
       </div>
     </section>

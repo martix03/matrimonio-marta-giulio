@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
         </div>
 
         <p className="body uppercase tracking-widest text-[#4a151d]/70 mb-4 font-semibold">
-          {settings.event.displayDate} · Cascina Ranverso
+          29 Maggio 2027 · Cascina Ranverso
         </p>
 
         <p className="body text-[#4a151d]/80 flex items-center justify-center gap-1.5 font-medium">

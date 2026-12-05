@@ -118,7 +118,7 @@ export const FaqSection: React.FC = () => {
             subtitle={
               <>
                 Siamo a tua completa disposizione!
-                <br /> Contattaci liberamente:
+                <br /> Contattaci liberamente.
               </>
             }
           />
@@ -138,7 +138,7 @@ export const FaqSection: React.FC = () => {
                         href="tel:+393466121512"
                         className=" sottotitolo flex items-center gap-2.5 text-bordeaux hover:text-burgundy font-medium transition-colors"
                       >
-                        <Phone className="sottotitolo w-4 h-4 text-bordeaux shrink-0" />
+                        <Phone className="sottotitolo w-4 h-4 text-burgundy shrink-0" />
                         <span>346 612 1512</span>
                       </a>
                       <a

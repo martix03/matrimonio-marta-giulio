@@ -161,6 +161,56 @@ export const QuickFacts: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {navModalPlace && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4a151d]/60 backdrop-blur-sm animate-fade-in"
+          onClick={() => setNavModalPlace(null)}
+        >
+          <div
+            className="relative w-full max-w-sm bg-white rounded-2xl p-6 shadow-wedding-lg border border-blush/40 text-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="w-12 h-12 rounded-full bg-[#e5edd8] flex items-center justify-center mx-auto mb-3">
+              <MapPin className="w-6 h-6 text-[#667b4e]" />
+            </div>
+            <h3 className="titolo font-semibold text-[#4a151d] mb-1">
+              Naviga verso
+            </h3>
+            <p className="body text-[#4a151d]/80 mb-5 font-medium">
+              {navModalPlace.name}
+            </p>
+
+            <div className="flex flex-col gap-2.5">
+              {[
+                { url: navModalPlace.google, label: "Apri in Google Maps" },
+                { url: navModalPlace.apple, label: "Apri in Apple Maps" },
+                { url: navModalPlace.waze, label: "Apri in Waze" },
+              ]
+                .filter((o) => o.url)
+                .map((o) => (
+                  <a
+                    key={o.label}
+                    href={o.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 px-4 rounded-2xl bg-cream hover:bg-[#e5edd8] border border-blush/30 text-[#4a151d] body font-semibold flex items-center justify-between transition-colors"
+                  >
+                    <span>{o.label}</span>
+                    <ExternalLink className="w-4 h-4 text-[#4a151d]/60" />
+                  </a>
+                ))}
+            </div>
+
+            <button
+              onClick={() => setNavModalPlace(null)}
+              className="mt-5 body text-[#4a151d]/60 hover:text-[#4a151d] underline transition-colors"
+            >
+              Chiudi
+            </button>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

@@ -1,7 +1,10 @@
-import { Client } from 'pg';
-import fs from 'fs';
+import { Client } from "pg";
+import fs from "fs";
 
-const client = new Client({ connectionString: 'postgresql://postgres:Boxzic-1woqka-qewqez@db.jnjhqbrtyspxqwlgyqlq.supabase.co:5432/postgres' });
+const client = new Client({
+  connectionString:
+    "postgresql://postgres:Boxzic-1woqka-qewqez@db.jnjhqbrtyspxqwlgyqlq.supabase.co:5432/postgres",
+});
 
 async function run() {
   await client.connect();
@@ -45,21 +48,48 @@ async function run() {
 
   // Insert default config if not exists
   const config = {
-    couple: { bride: 'Marta', groom: 'Giulio', fullName: 'Marta & Giulio', hashtag: '#MartaEGiulio2027' },
-    event: { date: '2027-05-29T17:00:00+02:00', displayDate: 'Sabato 29 Maggio 2027', city: 'Buttigliera Alta · Torino', ceremonyTime: 'Arrivo gradito entro le 16:45', receptionTime: 'A seguire, aperitivo, cena e festa nello stesso luogo' },
-    rsvp: { deadline: '2027-03-15' },
-    registry: { bank: 'Intesa Sanpaolo', iban: 'IT52B0623001132000047471545', holder: 'Spalla Marta, Palomba Giulio', bic: 'BCITITMM' },
+    couple: {
+      bride: "Marta",
+      groom: "Giulio",
+      fullName: "Marta & Giulio",
+      hashtag: "#MartaEGiulio2027",
+    },
+    event: {
+      date: "2027-05-29T17:00:00+02:00",
+      displayDate: "Sabato 29 Maggio 2027",
+      city: "Buttigliera Alta · Torino",
+      ceremonyTime: "Arrivo gradito entro le 16:45",
+      receptionTime: "A seguire, aperitivo, cena e festa nello stesso luogo",
+    },
+    rsvp: { deadline: "2027-03-15" },
+    registry: {
+      bank: "Crédit Agricole",
+      iban: "IT52B0623001132000047471545",
+      holder: "Spalla Marta, Palomba Giulio",
+      bic: "BCITITMM",
+    },
     contacts: {
-      marta: { name: 'Marta', phone: '346 612 1512', email: 'spalla.marta@gmail.com' },
-      giulio: { name: 'Giulio', phone: '349 248 1715', email: 'giulio.palomba@gmail.com' }
-    }
+      marta: {
+        name: "Marta",
+        phone: "346 612 1512",
+        email: "spalla.marta@gmail.com",
+      },
+      giulio: {
+        name: "Giulio",
+        phone: "349 248 1715",
+        email: "giulio.palomba@gmail.com",
+      },
+    },
   };
 
-  await client.query(`
+  await client.query(
+    `
     INSERT INTO wedding_settings (id, config) 
     VALUES (1, $1)
     ON CONFLICT (id) DO NOTHING;
-  `, [JSON.stringify(config)]);
+  `,
+    [JSON.stringify(config)],
+  );
 
   console.log("Settings DB setup completed");
   await client.end();

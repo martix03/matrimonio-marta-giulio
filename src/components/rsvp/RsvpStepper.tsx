@@ -282,23 +282,19 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 const isActive = step === s.num;
                 const isPassed = step > s.num;
                 return (
-                  <button
+                  <div
                     key={s.num}
-                    type="button"
-                    onClick={() => {
-                      if (savedSuccess) setSavedSuccess(false);
-                      setStep(s.num);
-                    }}
-                    className="relative z-10 flex flex-col items-center justify-start group cursor-pointer focus:outline-none"
-                    aria-label={`Vai allo step ${s.num}: ${s.label}`}
+                    className="relative z-10 flex flex-col items-center justify-start select-none"
+                    aria-current={isActive ? "step" : undefined}
+                    aria-label={`Step ${s.num}: ${s.label}`}
                   >
                     <div
                       className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold body transition-all shadow-sm ${
                         isPassed
-                          ? "bg-burgundy text-paper hover:bg-burgundy-light group-hover:scale-110"
+                          ? "bg-burgundy text-paper"
                           : isActive
-                            ? "bg-blush text-burgundy ring-blush/30 group-hover:scale-110"
-                            : "bg-paper text-burgundy/60 border border-blush/40 hover:border-burgundy/40 hover:text-burgundy group-hover:scale-110"
+                            ? "bg-blush text-burgundy ring-blush/30"
+                            : "bg-paper text-burgundy/60 border border-blush/40"
                       }`}
                     >
                       {isPassed ? (
@@ -307,7 +303,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                         s.num
                       )}
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -338,8 +334,8 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                   ) : (
                     <span className="block mt-2">
                       {isSingleGuest
-                        ? "Ci dispiace che non puoi esserci, ti porteremo comunque nel cuore!"
-                        : "Ci dispiace che non possiate esserci, vi porteremo comunque nel cuore!"}
+                        ? "Ci mancherai ma ti porteremo comunque nel cuore!"
+                        : "Ci mancherete ma vi porteremo comunque nel cuore!"}
                     </span>
                   )}
                 </p>
@@ -362,8 +358,8 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                 <CarloFace className="w-20 h-20 rounded-full p-2 bg-[#FFF] text-burgundy flex items-center justify-center mx-auto mb-4 border border-blush/40 shadow-sm" />
                 <h3 className="titolo font-semibold text-bordeaux mb-2">
                   {isSingleGuest
-                    ? "Hai già risposto all'invito!"
-                    : "Avete già risposto all'invito!"}
+                    ? "Hai risposto all'invito!"
+                    : "Avete risposto all'invito!"}
                 </h3>
                 <p className="body text-bordeaux/80 max-w-md mx-auto mb-6 leading-relaxed">
                   {hasAttending ? (
@@ -386,8 +382,8 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                   ) : (
                     <span>
                       {isSingleGuest
-                        ? "Hai indicato che non potrai esserci. Ci dispiace che non puoi esserci, ti porteremo comunque nel cuore!"
-                        : "Avete indicato che non potrete esserci. Ci dispiace che non possiate esserci, vi porteremo comunque nel cuore!"}
+                        ? "Hai indicato che non potrai esserci. Ci mancherai ma ti porteremo comunque nel cuore!"
+                        : "Avete indicato che non potrete esserci. Ci mancherete ma vi porteremo comunque nel cuore!"}
                     </span>
                   )}
                 </p>
@@ -615,7 +611,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 })
                               }
                               placeholder="Altre allergie o note particolari..."
-                              className="w-[125%] origin-left scale-[0.8] sottotilo text-bordeaux bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40"
+                              className="w-[125%] origin-left sottotilo text-bordeaux bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40"
                             />
                           </div>
 

@@ -79,8 +79,9 @@ export const WeddingRegistry: React.FC<WeddingRegistryProps> = ({
         title={Viaggio}
         subtitle={
           <>
-            Il nostro viaggio sarà tra la Grande Muraglia,
-            <br /> panda e antiche città imperiali.
+            Nell'Estremo Oriente alla scoperta di
+            <br />
+            panda, dragoni e antiche città imperiali.
           </>
         }
       />
@@ -113,8 +114,8 @@ export const WeddingRegistry: React.FC<WeddingRegistryProps> = ({
           title={ListaNozze}
           subtitle={
             <>
-              Se volete contribuire al nostro viaggio, <br /> ecco le coordinate
-              bancarie:
+              Per trasformare i vostri regali in ravioli cinesi,
+              <br /> trovate sotto i nostri dettagli.
             </>
           }
         />
