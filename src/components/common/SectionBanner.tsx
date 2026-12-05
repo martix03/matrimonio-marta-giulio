@@ -55,8 +55,8 @@ export const SectionBanner: React.FC<SectionBannerProps> = ({
   titleClassName = "h-16 lg:h-20 w-auto mb-2 lg:mt-8 text-lightRosa",
   subtitleClassName = "body sm:sottotitolo lg:sottotitolo text-lightRosa/70 text-center max-w-md mx-auto mb-10 lg:mb-16",
   showWave = true,
-  waveColor = "var(--surface-avorio)",
-  bgColor = "bg-burgundy dark:bg-[#3d101b]",
+  waveColor = "#fffcf7",
+  bgColor = "bg-burgundy",
   className = "",
   children,
 }) => {

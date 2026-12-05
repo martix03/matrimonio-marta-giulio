@@ -8,8 +8,8 @@ export const SectionBannerVerde: React.FC<SectionBannerProps> = ({
   titleClassName = "h-12 lg:h-20 w-auto mb-2 lg:mt-8 text-lightRosa",
   subtitleClassName = "body sm:sottotitolo lg:sottotitolo text-lightRosa text-center max-w-md mx-auto mb-10 lg:mb-16",
   showWave = true,
-  waveColor = "var(--surface-cream)",
-  bgColor = "bg-[#adb6a0] dark:bg-[#3d4c31]",
+  waveColor = "#fbf5f4",
+  bgColor = "bg-[#adb6a0]",
   className = "",
   children,
 }) => {

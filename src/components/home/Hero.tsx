@@ -102,7 +102,7 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
   return (
     <section
       id="home"
-      className="relative pt-24 pb-16 sm:pt-28 sm:pb-24 overflow-hidden bg-lightRosa dark:bg-[#230e14] text-center"
+      className="relative pt-24 pb-16 sm:pt-28 sm:pb-24 overflow-hidden bg-lightRosa text-center"
     >
       {/* Anthurium in alto a destra nell'angolo (solo mobile) */}
       <Anthurium className="block lg:hidden absolute -top-6 right-4 sm:-right-2 w-[30%] sm:w-[15%] pointer-events-none z-0 -rotate-[155deg]" />
@@ -137,7 +137,7 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
           <div className="w-1/3 flex justify-end">
             <div className="relative group flex items-center justify-center w-full">
               {/* RombiAngolo sotto (1/2 della larghezza) */}
-              <RombiAngolo className="w-full h-auto -scale-y-100 pointer-events-none select-none dark:opacity-20" />
+              <RombiAngolo className="w-full h-auto -scale-y-100 pointer-events-none select-none" />
 
               {/* CarloBicchiere sopra */}
               <CarloBicchiere className="absolute w-72 lg:w-80 object-contain filter select-none transition-transform duration-300 z-10" />
@@ -149,19 +149,19 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
         {cluster && (
           <div
             id="banner-benvenuto"
-            className="max-w-md mx-auto mb-8 p-4 sm:p-5 rounded-2xl bg-white/95 dark:bg-[#2c131a]/95 border border-blush/40 dark:border-blush/25 animate-fade-in text-left scroll-mt-20 sm:scroll-mt-24"
+            className="max-w-md mx-auto mb-8 p-4 sm:p-5 rounded-2xl bg-white/95 border border-blush/40 animate-fade-in text-left scroll-mt-20 sm:scroll-mt-24"
           >
-            <div className="flex items-center gap-2 text-[#4a151d] dark:text-[#fbf5f4] sottotitolo font-semibold mb-1">
-              <div className="w-2 h-2 rounded-full bg-[#667b4e] dark:bg-[#9bb380]" />
+            <div className="flex items-center gap-2 text-[#4a151d] sottotitolo font-semibold mb-1">
+              <div className="w-2 h-2 rounded-full bg-[#667b4e]" />
               <span className="sottotitolo">
                 {welcomeGreeting}, {cluster.family_name}!
               </span>
             </div>
-            <div className="body text-[#4a151d]/80 dark:text-[#fbf5f4]/80 pl-4">
+            <div className="body text-[#4a151d]/80 pl-4">
               {allResponded && allDeclined ? (
                 <>
                   <p className="body">Grazie per aver risposto all'invito.</p>
-                  <span className="body block mt-1 font-medium text-[#4a151d] dark:text-[#fbf5f4]">
+                  <span className="body block mt-1 font-medium text-[#4a151d]">
                     Ci dispiace che non {isSingleGuest ? "puoi" : "possiate"}{" "}
                     esserci, {isSingleGuest ? "ti" : "vi"} porteremo comunque
                     nel cuore!
@@ -174,14 +174,14 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
                     {isSingleGuest ? "te" : "voi"} questo giorno speciale.
                   </p>
                   {allResponded ? (
-                    <span className="inline-flex items-center gap-1.5 mt-2 font-medium text-[#4a151d] dark:text-[#fbf5f4]">
+                    <span className="inline-flex items-center gap-1.5 mt-2 font-medium text-[#4a151d]">
                       <span className="body">
                         Grazie per aver confermato la{" "}
                         {isSingleGuest ? "tua" : "vostra"} presenza
                       </span>
                     </span>
                   ) : (
-                    <span className="body block mt-1 text-[#4a151d] dark:text-[#fbf5f4] font-medium">
+                    <span className="body block mt-1 text-[#4a151d] font-medium">
                       {isSingleGuest ? "Ti" : "Vi"} chiediamo gentilmente di
                       confermare la presenza entro il{" "}
                       {settings.event.rsvpDeadline ||
@@ -197,7 +197,7 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
         )}
 
         {/* Countdown Box Card (Exact match to grafica.svg) */}
-        <div className="max-w-md mx-auto bg-white dark:bg-[#2c131a] rounded-2xl border border-blush/30 dark:border-blush/25 mb-5 relative overflow-hidden">
+        <div className="max-w-md mx-auto bg-white rounded-2xl border border-blush/30 mb-5 relative overflow-hidden">
           {/* Card Header */}
           <div className="flex items-center mt-6 justify-center mb-4">
             <Count className="h-7 w-auto" />

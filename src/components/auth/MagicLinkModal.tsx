@@ -68,12 +68,12 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/60 dark:bg-black/75 backdrop-blur-sm animate-fade-in">
-      <div className="relative w-full max-w-md bg-paper dark:bg-[#2c131a] rounded-4xl shadow-wedding-lg p-6 sm:p-8 border border-blush/30 dark:border-blush/25 text-bordeaux dark:text-[#fbf5f4]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-burgundy/60 backdrop-blur-sm animate-fade-in">
+      <div className="relative w-full max-w-md bg-paper rounded-4xl shadow-wedding-lg p-6 sm:p-8 border border-blush/30 text-bordeaux">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-2xl text-bordeaux/60 dark:text-[#fbf5f4]/60 hover:text-bordeaux dark:hover:text-[#fbf5f4] hover:bg-cream dark:hover:bg-[#3b1923] transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-2xl text-bordeaux/60 hover:text-bordeaux hover:bg-cream transition-colors"
           aria-label="Chiudi"
         >
           <X className="w-5 h-5" />
@@ -81,13 +81,13 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
 
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-full bg-blush-soft dark:bg-[#3d101b] text-bordeaux dark:text-[#dfb0b0] flex items-center justify-center mx-auto mb-3">
-            <UserSearch className="w-6 h-6 text-bordeaux dark:text-[#dfb0b0]" />
+          <div className="w-12 h-12 rounded-full bg-blush-soft text-bordeaux flex items-center justify-center mx-auto mb-3">
+            <UserSearch className="w-6 h-6 text-bordeaux" />
           </div>
-          <h2 className="titolo font-semibold text-bordeaux dark:text-[#fbf5f4]">
+          <h2 className="titolo font-semibold text-bordeaux">
             {currentFamily ? "Il tuo Invito Personale" : "Accedi al tuo Invito"}
           </h2>
-          <p className="sottotitolo text-bordeaux/70 dark:text-[#fbf5f4]/75 mt-1">
+          <p className="sottotitolo text-bordeaux/70 mt-1">
             {currentFamily
               ? `Attualmente connesso come: ${currentFamily}`
               : "Inserisci il tuo nome e cognome per trovare il tuo invito."}
@@ -96,13 +96,13 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
 
         {/* Feedback Messages */}
         {error && (
-          <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-200 body rounded-xl border border-red-200 dark:border-red-800/60">
+          <div className="mb-4 p-3 bg-red-50 text-red-700 body rounded-xl border border-red-200">
             {error}
           </div>
         )}
         {successMessage && (
-          <div className="mb-4 p-3 bg-blush-soft dark:bg-[#3d4c31]/50 text-bordeaux dark:text-[#fbf5f4] body rounded-xl border border-blush/40 dark:border-[#9bb380]/40 flex items-center gap-2">
-            <Check className="w-4 h-4 text-bordeaux dark:text-[#9bb380]" strokeWidth={2.5} />
+          <div className="mb-4 p-3 bg-blush-soft text-bordeaux body rounded-xl border border-blush/40 flex items-center gap-2">
+            <Check className="w-4 h-4 text-bordeaux" strokeWidth={2.5} />
             {successMessage}
           </div>
         )}
@@ -110,7 +110,7 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
         {/* Form */}
         <form onSubmit={handleNameSubmit} className="flex flex-col">
           <div className="mb-3.5">
-            <label className="block body font-semibold uppercase tracking-wider text-bordeaux/80 dark:text-[#dfb0b0] mb-1">
+            <label className="block body font-semibold uppercase tracking-wider text-bordeaux/80 mb-1">
               Nome
             </label>
             <input
@@ -121,11 +121,11 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
                 if (error && clearError) clearError();
               }}
               placeholder="es. Marco"
-              className="w-full px-4 py-2.5 rounded-2xl bg-white dark:bg-[#1f0c11] border border-blush/60 dark:border-blush/30 focus:border-burgundy dark:focus:border-[#de868a] focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux dark:text-[#fbf5f4] placeholder:text-bordeaux/40 dark:placeholder:text-[#fbf5f4]/40 outline-none transition-all"
+              className="w-full px-4 py-2.5 rounded-2xl border border-blush/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux outline-none transition-all"
             />
           </div>
           <div>
-            <label className="block body font-semibold uppercase tracking-wider text-bordeaux/80 dark:text-[#dfb0b0] mb-1">
+            <label className="block body font-semibold uppercase tracking-wider text-bordeaux/80 mb-1">
               Cognome
             </label>
             <input
@@ -136,7 +136,7 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
                 if (error && clearError) clearError();
               }}
               placeholder="es. Rossi"
-              className="w-full px-4 py-2.5 rounded-2xl bg-white dark:bg-[#1f0c11] border border-blush/60 dark:border-blush/30 focus:border-burgundy dark:focus:border-[#de868a] focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux dark:text-[#fbf5f4] placeholder:text-bordeaux/40 dark:placeholder:text-[#fbf5f4]/40 outline-none transition-all"
+              className="w-full px-4 py-2.5 rounded-2xl border border-blush/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux outline-none transition-all"
             />
           </div>
           <button

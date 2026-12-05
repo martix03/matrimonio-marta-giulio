@@ -31,7 +31,6 @@ import {
   CarloCina,
 } from "../home/GraficaElements";
 import { SectionBanner } from "../common/SectionBanner";
-import { useSystemTheme } from "../../hooks/useSystemTheme";
 
 const DEFAULT_CATEGORIES: PlaceCategory[] = [
   {
@@ -130,10 +129,10 @@ class MapErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="w-full h-full min-h-[360px] sm:min-h-[460px] flex flex-col items-center justify-center bg-cream/70 dark:bg-[#2c131a] text-bordeaux dark:text-[#fbf5f4] p-6 text-center rounded-2xl">
-          <MapPin className="w-8 h-8 text-bordeaux dark:text-[#dfb0b0] mb-2 opacity-60" />
+        <div className="w-full h-full min-h-[360px] sm:min-h-[460px] flex flex-col items-center justify-center bg-cream/70 text-bordeaux p-6 text-center rounded-2xl">
+          <MapPin className="w-8 h-8 text-bordeaux mb-2 opacity-60" />
           <p className="titolo mb-1">Mappa dei Luoghi</p>
-          <p className="body text-bordeaux/70 dark:text-[#fbf5f4]/70 max-w-xs mb-4">
+          <p className="body text-bordeaux/70 max-w-xs mb-4">
             Puoi consultare tutti i dettagli dei luoghi nell'elenco laterale.
           </p>
           <button
@@ -232,7 +231,6 @@ const MapController: React.FC<{
 };
 
 export const InteractiveMap: React.FC = () => {
-  const systemTheme = useSystemTheme();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [foodSubFilter, setFoodSubFilter] = useState<string>("all_food");
   const [places, setPlaces] = useState<PlacePOI[]>(mockPlaces);
@@ -407,7 +405,7 @@ export const InteractiveMap: React.FC = () => {
   };
 
   return (
-    <section id="mappa" className="bg-[#fffcf7] dark:bg-[#1b0a0e]">
+    <section id="mappa" className="bg-[#fffcf7]">
       <div className="relative overflow-hidden">
         <SectionBanner
           title={LuoghiUtili}
@@ -429,7 +427,7 @@ export const InteractiveMap: React.FC = () => {
                 className={`px-4 py-2 rounded-xl body font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedCategory === cat.id
                     ? "bg-[#de868a] text-paper shadow-sm"
-                    : "bg-paper dark:bg-[#2c131a] text-bordeaux dark:text-[#fbf5f4]/85 border border-blush/40 dark:border-blush/25 hover:border-burgundy dark:hover:border-[#de868a]"
+                    : "bg-paper text-bordeaux border border-blush/40 hover:border-burgundy"
                 }`}
               >
                 {cleanLabel(cat.label)}
@@ -438,14 +436,14 @@ export const InteractiveMap: React.FC = () => {
           </div>
 
           {places.length === 0 ? (
-            <div className="text-center text-bordeaux dark:text-[#fbf5f4] py-10">
+            <div className="text-center text-bordeaux py-10">
               Caricamento mappa in corso...
             </div>
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-7 rounded-4xl overflow-hidden shadow-wedding border border-blush/30 dark:border-blush/25 min-h-[360px] sm:min-h-[460px] relative bg-paper dark:bg-[#2c131a] flex flex-col">
-                <div className="absolute top-3 right-3 z-30 flex items-center gap-1.5 px-3 py-1.5 bg-paper/90 dark:bg-[#2c131a]/90 backdrop-blur-md rounded-full shadow-md border border-blush/40 dark:border-blush/30 body font-semibold text-bordeaux dark:text-[#fbf5f4]">
-                  <MapPin className="w-3.5 h-3.5 text-bordeaux dark:text-[#dfb0b0]" />
+              <div className="lg:col-span-7 rounded-4xl overflow-hidden shadow-wedding border border-blush/30 min-h-[360px] sm:min-h-[460px] relative bg-paper flex flex-col">
+                <div className="absolute top-3 right-3 z-30 flex items-center gap-1.5 px-3 py-1.5 bg-paper/90 backdrop-blur-md rounded-full shadow-md border border-blush/40 body font-semibold text-bordeaux">
+                  <MapPin className="w-3.5 h-3.5 text-bordeaux" />
                   <span>Mappa Google Maps</span>
                 </div>
                 <div className="w-full h-full min-h-[360px] sm:min-h-[460px] z-10">
@@ -455,7 +453,7 @@ export const InteractiveMap: React.FC = () => {
                         defaultZoom={11}
                         defaultCenter={{ lat: 45.075, lng: 7.55 }}
                         mapId="DEMO_MAP_ID"
-                        colorScheme={systemTheme === "dark" ? "DARK" : "LIGHT"}
+                        colorScheme="LIGHT"
                         disableDefaultUI={true}
                         zoomControl={true}
                         gestureHandling="greedy"
@@ -476,17 +474,17 @@ export const InteractiveMap: React.FC = () => {
 
               {activePlace && (
                 <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
-                  <div className="relative overflow-hidden p-6 rounded-2xl bg-paper dark:bg-[#2c131a] shadow-wedding border border-blush/40 dark:border-blush/25 animate-fade-in space-y-4">
+                  <div className="relative overflow-hidden p-6 rounded-2xl bg-paper shadow-wedding border-1 border-blush/40 animate-fade-in space-y-4">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="body uppercase tracking-wider px-2.5 py-0.5 rounded-lg bg-[#de868a] text-white font-semibold">
                           {getPlaceCategoryBadge(activePlace)}
                         </span>
                       </div>
-                      <h3 className="titolo text-bordeaux dark:text-[#fbf5f4] font-semibold leading-tight">
+                      <h3 className="titolo text-bordeaux font-semibold leading-tight">
                         {activePlace.name}
                       </h3>
-                      <p className="body text-bordeaux/70 dark:text-[#fbf5f4]/75 mt-1 flex items-start gap-1">
+                      <p className="body text-bordeaux/70 mt-1 flex items-start gap-1">
                         <span>{activePlace.address}</span>
                       </p>
                     </div>
@@ -515,7 +513,7 @@ export const InteractiveMap: React.FC = () => {
                   </div>
 
                   <div className="flex flex-col min-h-0">
-                    <div className="body font-semibold uppercase tracking-wider text-bordeaux/60 dark:text-[#dfb0b0] px-1 mb-2">
+                    <div className="body font-semibold uppercase tracking-wider text-bordeaux/60 px-1 mb-2">
                       Tutti i punti consigliati ({filteredPlaces.length}):
                     </div>
                     <div
@@ -532,12 +530,12 @@ export const InteractiveMap: React.FC = () => {
                           className={`w-full p-3 rounded-xl text-left body transition-all flex items-center justify-between ${
                             activePlace.id === place.id
                               ? "bg-burgundy text-paper font-semibold shadow-sm"
-                              : "bg-paper dark:bg-[#2c131a] hover:bg-cream dark:hover:bg-[#3b1923] border border-blush/30 dark:border-blush/25 text-burgundy dark:text-[#fbf5f4]"
+                              : "bg-paper hover:bg-cream border border-blush/30 text-burgundy"
                           }`}
                         >
                           <span className="flex items-center gap-2 truncate pr-2">
                             <span
-                              className={`shrink-0 ${activePlace.id === place.id ? "text-blush" : "text-burgundy dark:text-[#dfb0b0]"}`}
+                              className={`shrink-0 ${activePlace.id === place.id ? "text-blush" : "text-burgundy"}`}
                             >
                               {renderPlaceIcon(place, "w-3.5 h-3.5")}
                             </span>

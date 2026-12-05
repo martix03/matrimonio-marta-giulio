@@ -77,7 +77,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${isScrolled
-          ? 'bg-[#fbf5f4]/85 dark:bg-[#1b0a0e]/90 backdrop-blur-md py-3 shadow-xs border-b border-blush/20 dark:border-blush/15'
+          ? 'bg-[#fbf5f4]/85 backdrop-blur-md py-3 shadow-xs border-b border-blush/20'
           : 'bg-transparent py-4 border-b border-transparent'
         }`}
     >
@@ -88,14 +88,14 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
           onClick={(e) => handleNavClick(e, '#home')}
           className="flex items-center gap-2.5 group"
         >
-          <div className="w-12 h-12 rounded-full bg-avorio dark:bg-[#fbf5f4] p-0.5 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <div className="w-12 h-12 rounded-full bg-avorio p-0.5 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
             <Logo className="w-full h-full object-contain" />
           </div>
         
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-6 body uppercase tracking-widest font-medium text-[#4a151d]/85 dark:text-[#fbf5f4]/85">
+        <nav className="hidden lg:flex items-center gap-6 body uppercase tracking-widest font-medium text-[#4a151d]/85">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href;
             return (
@@ -104,9 +104,9 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`relative py-1 transition-all ${isActive
-                    ? 'text-[#4a151d] dark:text-[#fbf5f4] font-bold after:w-full'
-                    : 'text-[#4a151d]/75 dark:text-[#fbf5f4]/75 hover:text-[#4a151d] dark:hover:text-[#fbf5f4] hover:scale-105 after:w-0 hover:after:w-full'
-                  } after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#667b4e] dark:after:bg-[#9bb380] after:transition-all after:duration-300`}
+                    ? 'text-[#4a151d] font-bold after:w-full'
+                    : 'text-[#4a151d]/75 hover:text-[#4a151d] hover:scale-105 after:w-0 hover:after:w-full'
+                  } after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#667b4e] after:transition-all after:duration-300`}
               >
                 {link.name}
               </a>
@@ -121,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
 
               <button
                 onClick={onLogout}
-                className="px-3.5 py-1.5 rounded-xl bg-blush-soft dark:bg-[#2c131a] border border-blush/40 dark:border-blush/30 text-burgundy dark:text-[#fbf5f4] body font-medium flex items-center gap-1.5 hover:bg-blush/30 dark:hover:bg-[#3b1923] transition-colors"
+                className="px-3.5 py-1.5 rounded-xl bg-blush-soft border border-blush/40 text-burgundy body font-medium flex items-center gap-1.5 hover:bg-blush/30 transition-colors"
               >
                 Esci
               </button>
@@ -140,7 +140,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
         {/* Mobile Hamburger Toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className={`lg:hidden p-2 rounded-2xl hover:bg-blush-soft dark:hover:bg-[#2c131a] transition-colors ${isScrolled ? 'text-burgundy dark:text-[#fbf5f4]' : 'text-blush dark:text-[#fde7e2]'
+          className={`lg:hidden p-2 rounded-2xl hover:bg-blush-soft transition-colors ${isScrolled ? 'text-burgundy' : 'text-blush'
             }`}
           aria-label="Menu"
         >
@@ -150,8 +150,8 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden glass-nav border-b border-blush/40 dark:border-blush/20 px-6 py-5 animate-fade-in shadow-xl">
-          <nav className="flex flex-col gap-3 sottotitolo font-medium uppercase tracking-wider text-burgundy dark:text-[#fbf5f4]">
+        <div className="lg:hidden glass-nav border-b border-blush/40 px-6 py-5 animate-fade-in shadow-xl">
+          <nav className="flex flex-col gap-3 sottotitolo font-medium uppercase tracking-wider text-burgundy">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
               return (
@@ -160,20 +160,20 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`py-2.5 px-3.5 rounded-xl transition-all flex items-center justify-between ${isActive
-                      ? 'bg-[#e5edd8] dark:bg-[#3d4c31]/60 text-[#4a151d] dark:text-[#fbf5f4] font-bold border-l-4 border-[#667b4e] dark:border-[#9bb380]'
-                      : 'hover:bg-blush-soft dark:hover:bg-[#2c131a] text-[#4a151d]/80 dark:text-[#fbf5f4]/80'
+                      ? 'bg-[#e5edd8] text-[#4a151d] font-bold border-l-4 border-[#667b4e]'
+                      : 'hover:bg-blush-soft text-[#4a151d]/80'
                     }`}
                 >
                   <span>{link.name}</span>
-                  {isActive && <div className="w-2 h-2 rounded-full bg-[#667b4e] dark:bg-[#9bb380]" />}
+                  {isActive && <div className="w-2 h-2 rounded-full bg-[#667b4e]" />}
                 </a>
               );
             })}
-            <div className="pt-3 border-t border-blush/30 dark:border-blush/20 mt-2 flex flex-col gap-2">
+            <div className="pt-3 border-t border-blush/30 mt-2 flex flex-col gap-2">
               {cluster ? (
-                <div className="flex items-center justify-between bg-blush-soft dark:bg-[#2c131a] p-3 rounded-2xl">
-                  <div className="flex items-center gap-2 body font-medium text-burgundy dark:text-[#fbf5f4]">
-                    <UserCheck className="w-4 h-4 text-burgundy dark:text-[#dfb0b0]" />
+                <div className="flex items-center justify-between bg-blush-soft p-3 rounded-2xl">
+                  <div className="flex items-center gap-2 body font-medium text-burgundy">
+                    <UserCheck className="w-4 h-4 text-burgundy" />
                     <span>{cluster.family_name}</span>
                   </div>
                   <button
@@ -181,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({ cluster, onOpenAuth, onLogout })
                       onLogout();
                       setMobileMenuOpen(false);
                     }}
-                    className="body text-burgundy/60 dark:text-[#fbf5f4]/70 underline"
+                    className="body text-burgundy/60 underline"
                   >
                     Esci
                   </button>
