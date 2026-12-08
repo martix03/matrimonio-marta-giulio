@@ -6,6 +6,107 @@ import { Faq, Contatti } from "../home/GraficaElements";
 import { SectionBannerVerde } from "../common/SectionBannerVerde";
 import { SectionBannerRosa } from "../common/SectionBannerRosa";
 
+const TOKEN_REGEX =
+  /(\[[^\]]+\]\((?:https?:\/\/|tel:|mailto:)[^)\s]+\)|(?:https?:\/\/|www\.)[^\s<]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|(?:\+|00)?\d[\d\s.\-/]{7,16}\d)/g;
+
+const renderAnswerWithLinks = (text: string): React.ReactNode => {
+  if (!text) return null;
+
+  const nodes: React.ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  const regex = new RegExp(TOKEN_REGEX.source, "g");
+
+  while ((match = regex.exec(text)) !== null) {
+    const raw = match[0];
+    const start = match.index;
+
+    if (start > lastIndex) {
+      nodes.push(text.slice(lastIndex, start));
+    }
+
+    const mdMatch = raw.match(/^\[([^\]]+)\]\(((?:https?:\/\/|tel:|mailto:)[^)\s]+)\)$/);
+    if (mdMatch) {
+      const [, label, href] = mdMatch;
+      const isExternal = href.startsWith("http");
+      nodes.push(
+        <a
+          key={start}
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          className="text-burgundy underline decoration-burgundy/50 hover:decoration-burgundy font-medium break-words"
+        >
+          {label}
+        </a>,
+      );
+      lastIndex = start + raw.length;
+      continue;
+    }
+
+    if (/^(https?:\/\/|www\.)/i.test(raw)) {
+      const cleaned = raw.replace(/[.,;:!?)]+$/, "");
+      const trailing = raw.slice(cleaned.length);
+      const href = cleaned.startsWith("http") ? cleaned : `https://${cleaned}`;
+      nodes.push(
+        <React.Fragment key={start}>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-burgundy underline decoration-burgundy/50 hover:decoration-burgundy font-medium break-all"
+          >
+            {cleaned}
+          </a>
+          {trailing}
+        </React.Fragment>,
+      );
+      lastIndex = start + raw.length;
+      continue;
+    }
+
+    if (/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(raw)) {
+      nodes.push(
+        <a
+          key={start}
+          href={`mailto:${raw}`}
+          className="text-burgundy underline decoration-burgundy/50 hover:decoration-burgundy font-medium break-all"
+        >
+          {raw}
+        </a>,
+      );
+      lastIndex = start + raw.length;
+      continue;
+    }
+
+    const digits = raw.replace(/\D/g, "");
+    const isDate = /^\d{1,2}[./-]\d{1,2}[./-]\d{2,4}$/.test(raw.trim());
+    if (!isDate && digits.length >= 9 && digits.length <= 15) {
+      const telHref = raw.trim().startsWith("+") ? `+${digits}` : digits;
+      nodes.push(
+        <a
+          key={start}
+          href={`tel:${telHref}`}
+          className="text-burgundy underline decoration-burgundy/50 hover:decoration-burgundy font-medium whitespace-nowrap"
+        >
+          {raw}
+        </a>,
+      );
+      lastIndex = start + raw.length;
+      continue;
+    }
+
+    nodes.push(raw);
+    lastIndex = start + raw.length;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes;
+};
+
 export const FaqSection: React.FC = () => {
   const { settings } = useSettings();
   const [faqs, setFaqs] = useState<any[]>([]);
@@ -95,8 +196,8 @@ export const FaqSection: React.FC = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-6 sm:px-6 pt-4 body text-bordeaux/80 leading-relaxed border-t border-blush/10 animate-fade-in">
-                      {faq.answer}
+                    <div className="px-5 pb-6 sm:px-6 pt-4 body text-bordeaux/80 leading-relaxed border-t border-blush/10 animate-fade-in whitespace-pre-line">
+                      {renderAnswerWithLinks(faq.answer)}
                     </div>
                   )}
                 </div>
