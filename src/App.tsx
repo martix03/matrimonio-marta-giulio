@@ -27,9 +27,9 @@ export function App() {
   } = useAuth();
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authScrollTarget, setAuthScrollTarget] = useState<string>('banner-benvenuto');
+  const [authScrollTarget, setAuthScrollTarget] = useState<string>('rsvp');
 
-  const openAuthModal = (targetSection: string = 'banner-benvenuto') => {
+  const openAuthModal = (targetSection: string = 'rsvp') => {
     setAuthScrollTarget(targetSection);
     setAuthModalOpen(true);
   };
@@ -43,7 +43,7 @@ export function App() {
       {/* Top Fixed Navbar */}
       <Navbar
         cluster={cluster}
-        onOpenAuth={() => openAuthModal('banner-benvenuto')}
+        onOpenAuth={() => openAuthModal('rsvp')}
         onLogout={logout}
       />
 

@@ -97,6 +97,20 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
     );
   };
 
+  const handleAttendanceChange = (guestId: string, attending: boolean) => {
+    const currentGuest = guestForms.find((g) => g.id === guestId);
+    if (!currentGuest || currentGuest.is_attending === attending) return;
+
+    const updatedGuest: Guest = { ...currentGuest, is_attending: attending };
+    setGuestForms((prev) =>
+      prev.map((g) => (g.id === guestId ? updatedGuest : g)),
+    );
+
+    if (cluster) {
+      void weddingApi.saveRsvp(cluster.id, [updatedGuest]);
+    }
+  };
+
   const setAllAttendance = (attending: boolean) => {
     setGuestForms((prev) =>
       prev.map((g) => ({
@@ -519,7 +533,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                               <button
                                 type="button"
                                 onClick={() =>
-                                  updateGuest(guest.id, { is_attending: true })
+                                  handleAttendanceChange(guest.id, true)
                                 }
                                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl body font-semibold flex items-center justify-center gap-1.5 transition-all ${
                                   isAttending
@@ -534,7 +548,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                               <button
                                 type="button"
                                 onClick={() =>
-                                  updateGuest(guest.id, { is_attending: false })
+                                  handleAttendanceChange(guest.id, false)
                                 }
                                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl body font-semibold flex items-center justify-center gap-1.5 transition-all ${
                                   isDeclined

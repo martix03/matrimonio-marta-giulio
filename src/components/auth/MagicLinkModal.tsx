@@ -20,7 +20,7 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
   currentFamily,
   error,
   clearError,
-  scrollTargetId = "banner-benvenuto",
+  scrollTargetId = "rsvp",
 }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
