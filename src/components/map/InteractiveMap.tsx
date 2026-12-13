@@ -362,6 +362,7 @@ export const InteractiveMap: React.FC = () => {
 
   const handleSelectPlace = (place: PlacePOI) => {
     setActivePlace(place);
+    setMapEffect({ type: "panTo", data: place });
     scrollToPlace(place.id);
   };
 

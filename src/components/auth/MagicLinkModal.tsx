@@ -9,6 +9,7 @@ interface MagicLinkModalProps {
   currentFamily?: string;
   error?: string | null;
   clearError?: () => void;
+  scrollTargetId?: string;
 }
 
 export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
@@ -19,6 +20,7 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
   currentFamily,
   error,
   clearError,
+  scrollTargetId = "banner-benvenuto",
 }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -58,9 +60,9 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
         onClose();
         setSuccessMessage(null);
         setTimeout(() => {
-          const banner = document.getElementById("banner-benvenuto");
-          if (banner) {
-            banner.scrollIntoView({ behavior: "smooth", block: "start" });
+          const targetEl = document.getElementById(scrollTargetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
           }
         }, 120);
       }, 750);
@@ -121,7 +123,7 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
                 if (error && clearError) clearError();
               }}
               placeholder="es. Marco"
-              className="w-full px-4 py-2.5 rounded-2xl border border-blush/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux outline-none transition-all"
+              className="w-[125%] origin-left scale-[0.8] px-4 py-2.5 rounded-2xl border border-blush/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux outline-none transition-all"
             />
           </div>
           <div>
@@ -136,7 +138,7 @@ export const MagicLinkModal: React.FC<MagicLinkModalProps> = ({
                 if (error && clearError) clearError();
               }}
               placeholder="es. Rossi"
-              className="w-full px-4 py-2.5 rounded-2xl border border-blush/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux outline-none transition-all"
+              className="w-[125%] origin-left scale-[0.8] px-4 py-2.5 rounded-2xl border border-blush/60 focus:border-burgundy focus:ring-2 focus:ring-burgundy/10 sottotitolo text-bordeaux outline-none transition-all"
             />
           </div>
           <button

@@ -27,6 +27,12 @@ export function App() {
   } = useAuth();
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authScrollTarget, setAuthScrollTarget] = useState<string>('banner-benvenuto');
+
+  const openAuthModal = (targetSection: string = 'banner-benvenuto') => {
+    setAuthScrollTarget(targetSection);
+    setAuthModalOpen(true);
+  };
 
   if (cluster?.family_name === 'Admin') {
     return <AdminDashboard cluster={cluster} onLogout={logout} />;
@@ -37,7 +43,7 @@ export function App() {
       {/* Top Fixed Navbar */}
       <Navbar
         cluster={cluster}
-        onOpenAuth={() => setAuthModalOpen(true)}
+        onOpenAuth={() => openAuthModal('banner-benvenuto')}
         onLogout={logout}
       />
 
@@ -47,9 +53,12 @@ export function App() {
         <Hero
           cluster={cluster}
           onOpenRsvp={() => {
-            if (!cluster) setAuthModalOpen(true);
+            if (!cluster) {
+              openAuthModal('rsvp');
+              return;
+            }
             const rsvpElem = document.getElementById('rsvp');
-            if (rsvpElem) rsvpElem.scrollIntoView({ behavior: 'smooth' });
+            if (rsvpElem) rsvpElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }}
         />
 
@@ -59,7 +68,7 @@ export function App() {
         {/* Dynamic Multi-Step RSVP Form */}
         <RsvpStepper
           cluster={cluster}
-          onOpenAuth={() => setAuthModalOpen(true)}
+          onOpenAuth={() => openAuthModal('rsvp')}
           onRsvpCompleted={refreshCluster}
         />
 
@@ -88,6 +97,7 @@ export function App() {
         currentFamily={cluster?.family_name}
         error={error}
         clearError={clearError}
+        scrollTargetId={authScrollTarget}
       />
     </div>
   );

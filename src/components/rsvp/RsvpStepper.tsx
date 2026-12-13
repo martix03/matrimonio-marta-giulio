@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import confetti from "canvas-confetti";
 import {
   CheckCircle2,
@@ -51,6 +51,36 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [savedSuccess, setSavedSuccess] = useState<boolean>(false);
   const [isEditing, setIsEditing] = useState<boolean>(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const guests = cluster?.guests || [];
+
+  const welcomeGreeting = (() => {
+    if (!cluster) return "Benvenuti";
+    const familyName = cluster.family_name || "";
+    const isFamily = familyName.toLowerCase().includes("famiglia");
+    if (isFamily) return "Benvenuta";
+    if (guests.length >= 2) return "Benvenuti";
+    const singleGuest = guests[0];
+    if (singleGuest?.gender) {
+      return singleGuest.gender === "F" ? "Benvenuta" : "Benvenuto";
+    }
+    const firstName =
+      (singleGuest?.first_name || familyName)
+        .trim()
+        .toLowerCase()
+        .split(" ")[0] || "";
+    const maleNamesEndingInA = ["andrea", "luca", "mattia", "elia", "nicola"];
+    if (firstName.endsWith("a") && !maleNamesEndingInA.includes(firstName)) {
+      return "Benvenuta";
+    }
+    return "Benvenuto";
+  })();
+
+  const centerRsvpCard = () => {
+    requestAnimationFrame(() => {
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  };
 
   // Sync cluster guests into local form state
   useEffect(() => {
@@ -125,6 +155,24 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
     } catch (e) {
       console.warn("Confetti error", e);
     }
+  };
+
+  const handleNextStep = async (nextStep: number) => {
+    if (!cluster) {
+      setStep(nextStep);
+      centerRsvpCard();
+      return;
+    }
+    setIsSaving(true);
+    await weddingApi.saveRsvp(cluster.id, guestForms);
+    setIsSaving(false);
+    setStep(nextStep);
+    centerRsvpCard();
+  };
+
+  const handlePrevStep = (prevStep: number) => {
+    setStep(prevStep);
+    centerRsvpCard();
   };
 
   const handleSaveRsvp = async () => {
@@ -209,11 +257,9 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
           <Rsvp className="h-16 lg:h-20 w-auto mb-2" />
 
           <p className="body text-bordeaux text-left lg:text-center">
-            Gruppo:{" "}
-            <strong className="text-bordeaux font-semibold">
-              {cluster.family_name}
-            </strong>{" "}
-            · {clusterGuests.length}{" "}
+            {welcomeGreeting},{" "}
+            <strong className="font-bold">{cluster.family_name}</strong>! ·{" "}
+            {clusterGuests.length}{" "}
             {clusterGuests.length === 1 ? "ospite" : "ospiti"}
           </p>
           {!showRecap && (
@@ -228,7 +274,10 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10">
+      <div
+        ref={cardRef}
+        className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10"
+      >
         {/* Stepper Progress Indicator */}
         {!showRecap && (
           <div className="mb-8 max-w-lg mx-auto px-2">
@@ -320,7 +369,8 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                   <CarloFace className="w-8 h-8 object-contain" />
                 </div>
                 <p className="titolo font-semibold text-burgundy mb-2">
-                  Grazie, {cluster.family_name}!
+                  Grazie,{" "}
+                  <strong className="font-bold">{cluster.family_name}</strong>!
                 </p>
                 <p className="body text-burgundy/80 max-w-md mx-auto mb-6">
                   {isSingleGuest
@@ -543,11 +593,13 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                       <div className="pt-6 flex justify-end relative">
                         {/*<StepperOnde className="absolute -bottom-8 -left-10 lg:-left-10 w-36 sm:w-44 pointer-events-none z-0 opacity-80" />*/}
                         <button
-                          onClick={() => setStep(2)}
-                          disabled={!allAnswered}
+                          onClick={() => handleNextStep(2)}
+                          disabled={!allAnswered || isSaving}
                           className="btn-primary relative z-10"
                         >
-                          <span>Continua</span>
+                          <span>
+                            {isSaving ? "Salvataggio..." : "Continua"}
+                          </span>
                         </button>
                       </div>
                     )}
@@ -611,7 +663,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                                 })
                               }
                               placeholder="Altre allergie o note particolari..."
-                              className="w-[125%] origin-left sottotilo text-bordeaux bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40"
+                              className="w-[125%] origin-left scale-[0.8] sottotitolo text-bordeaux bg-transparent border-0 outline-none p-0 placeholder:text-bordeaux/40"
                             />
                           </div>
 
@@ -642,16 +694,17 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                     <div className="pt-6 flex justify-between items-center relative">
                       {/*<StepperOnde className="absolute -bottom-8 -left-10 lg:-left-10 w-36 sm:w-44 pointer-events-none z-0 opacity-80" />*/}
                       <button
-                        onClick={() => setStep(1)}
+                        onClick={() => handlePrevStep(1)}
                         className="btn-secondary relative z-10"
                       >
                         <span>Indietro</span>
                       </button>
                       <button
-                        onClick={() => setStep(3)}
+                        onClick={() => handleNextStep(3)}
+                        disabled={isSaving}
                         className="btn-primary relative z-10"
                       >
-                        <span>Continua</span>
+                        <span>{isSaving ? "Salvataggio..." : "Continua"}</span>
                       </button>
                     </div>
                   </div>
@@ -695,16 +748,17 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                     <div className="pt-6 flex justify-between items-center relative">
                       {/*<StepperOnde className="absolute -bottom-8 -left-10 lg:-left-10 w-36 sm:w-44 pointer-events-none z-0 opacity-80" />*/}
                       <button
-                        onClick={() => setStep(2)}
+                        onClick={() => handlePrevStep(2)}
                         className="btn-secondary relative z-10"
                       >
                         <span>Indietro</span>
                       </button>
                       <button
-                        onClick={() => setStep(4)}
+                        onClick={() => handleNextStep(4)}
+                        disabled={isSaving}
                         className="btn-primary relative z-10"
                       >
-                        <span>Riepilogo</span>
+                        <span>{isSaving ? "Salvataggio..." : "Riepilogo"}</span>
                       </button>
                     </div>
                   </div>
@@ -811,7 +865,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                     <div className="pt-6 flex justify-between items-center relative">
                       {/*<StepperOnde className="absolute -bottom-8 -left-10 lg:-left-10 w-36 sm:w-44 pointer-events-none z-0 opacity-80" />*/}
                       <button
-                        onClick={() => setStep(3)}
+                        onClick={() => handlePrevStep(3)}
                         className="btn-secondary relative z-10"
                       >
                         <span>Modifica</span>

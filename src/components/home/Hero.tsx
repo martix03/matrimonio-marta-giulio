@@ -77,28 +77,6 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
     guests.length > 0 && guests.every((g) => g.is_attending === false);
   const isSingleGuest = guests.length === 1;
 
-  const welcomeGreeting = (() => {
-    if (!cluster) return "Benvenuti";
-    const familyName = cluster.family_name || "";
-    const isFamily = familyName.toLowerCase().includes("famiglia");
-    if (isFamily) return "Benvenuta";
-    if (guests.length >= 2) return "Benvenuti";
-    const singleGuest = guests[0];
-    if (singleGuest?.gender) {
-      return singleGuest.gender === "F" ? "Benvenuta" : "Benvenuto";
-    }
-    const firstName =
-      (singleGuest?.first_name || familyName)
-        .trim()
-        .toLowerCase()
-        .split(" ")[0] || "";
-    const maleNamesEndingInA = ["andrea", "luca", "mattia", "elia", "nicola"];
-    if (firstName.endsWith("a") && !maleNamesEndingInA.includes(firstName)) {
-      return "Benvenuta";
-    }
-    return "Benvenuto";
-  })();
-
   return (
     <section
       id="home"
@@ -144,57 +122,6 @@ export const Hero: React.FC<HeroProps> = ({ cluster, onOpenRsvp }) => {
             </div>
           </div>
         </div>
-
-        {/* Contextual Cluster Greeting Card (when guest is logged in) */}
-        {cluster && (
-          <div
-            id="banner-benvenuto"
-            className="max-w-md mx-auto mb-8 p-4 sm:p-5 rounded-2xl bg-white/95 border border-blush/40 animate-fade-in text-left scroll-mt-20 sm:scroll-mt-24"
-          >
-            <div className="flex items-center gap-2 text-[#4a151d] sottotitolo font-semibold mb-1">
-              <div className="w-2 h-2 rounded-full bg-[#667b4e]" />
-              <span className="sottotitolo">
-                {welcomeGreeting}, {cluster.family_name}!
-              </span>
-            </div>
-            <div className="body text-[#4a151d]/80 pl-4">
-              {allResponded && allDeclined ? (
-                <>
-                  <p className="body">Grazie per aver risposto all'invito.</p>
-                  <span className="body block mt-1 font-medium text-[#4a151d]">
-                    Ci dispiace che non {isSingleGuest ? "puoi" : "possiate"}{" "}
-                    esserci, {isSingleGuest ? "ti" : "vi"} porteremo comunque
-                    nel cuore!
-                  </span>
-                </>
-              ) : (
-                <>
-                  <p className="body">
-                    Siamo davvero felici di condividere con{" "}
-                    {isSingleGuest ? "te" : "voi"} questo giorno speciale.
-                  </p>
-                  {allResponded ? (
-                    <span className="inline-flex items-center gap-1.5 mt-2 font-medium text-[#4a151d]">
-                      <span className="body">
-                        Grazie per aver confermato la{" "}
-                        {isSingleGuest ? "tua" : "vostra"} presenza
-                      </span>
-                    </span>
-                  ) : (
-                    <span className="body block mt-1 text-[#4a151d] font-medium">
-                      {isSingleGuest ? "Ti" : "Vi"} chiediamo gentilmente di
-                      confermare la presenza entro il{" "}
-                      {settings.event.rsvpDeadline ||
-                        settings.rsvp?.deadline ||
-                        "29 Aprile 2027"}
-                      .
-                    </span>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-        )}
 
         {/* Countdown Box Card (Exact match to grafica.svg) */}
         <div className="max-w-md mx-auto bg-white rounded-2xl border border-blush/30 mb-5 relative overflow-hidden">
