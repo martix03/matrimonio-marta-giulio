@@ -472,7 +472,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                         <X className="w-3.5 h-3.5 text-burgundy/50" />
                       )}
                       <span className="body">
-                        {g.first_name} {g.last_name}
+                        {g.first_name}
                       </span>
                       <span className="body opacity-75 italic">
                         {g.is_attending ? "(Presente)" : "(Assente)"}
@@ -520,7 +520,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                             <div className="flex items-center gap-3">
                               <div>
                                 <span className="sottotitolo font-semibold text-bordeaux block leading-tight">
-                                  {guest.first_name} {guest.last_name}
+                                  {guest.first_name}
                                 </span>
                                 <span className="body text-bordeaux/60 font-medium">
                                   {guest.is_child ? "Bambino" : "Adulto"}
@@ -635,7 +635,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                           {/* Guest Header */}
                           <div className="flex items-center gap-1.5 flex-wrap">
                             <span className="sottotitolo font-semibold text-bordeaux">
-                              {guest.first_name} {guest.last_name}
+                              {guest.first_name}
                             </span>
                           </div>
 
@@ -804,7 +804,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                             >
                               <div className="font-semibold flex items-baseline">
                                 <span>
-                                  {guest.first_name} {guest.last_name}
+                                  {guest.first_name}
                                 </span>
                                 <span className="body text-bordeaux pl-2">
                                   {guest.is_child ? "Bambino" : "Adulto"}
@@ -865,7 +865,7 @@ export const RsvpStepper: React.FC<RsvpStepperProps> = ({
                               className="body text-burgundy/70 pl-2 flex items-center justify-between"
                             >
                               <span>
-                                {guest.first_name} {guest.last_name}
+                                {guest.first_name}
                               </span>
                               <span className="text-[10px] text-burgundy/50 italic">
                                 Non parteciperà
